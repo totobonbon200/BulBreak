@@ -43,7 +43,8 @@ class OsmMode(MenuMode):
         self.now = self.framework.clock()
         self.success_until = self.now
         self.started = self.now
-        self.arrival = self.started + self.TICKS[0] * self.TICK
+        self.notes = tuple((tick * self.TICK, (key,)) for tick, key in zip(self.TICKS, self.PATTERN))
+        self.arrival = self.started + self.notes[0][0]
         music = getattr(self.assets, 'osm_music', None)
         if music is not None:
             music.play()  # 채보 시계를 기록한 순간부터 같은 박자의 음악을 재생한다.
@@ -51,8 +52,8 @@ class OsmMode(MenuMode):
     def next_note(self):
         # 입력 시각과 관계없이 다음 노트는 원래 박자에 도착한다.
         self.index += 1
-        if self.index < len(self.PATTERN):
-            self.arrival = self.started + self.TICKS[self.index] * self.TICK
+        if self.index < len(self.notes):
+            self.arrival = self.started + self.notes[self.index][0]
 
     def update(self, now):
         self.now = now
