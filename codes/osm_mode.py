@@ -44,6 +44,7 @@ class OsmMode(MenuMode):
         self.now = self.framework.clock()
         self.success_until = self.now
         self.started = self.now
+        self.song_duration, self.window = self.DURATION, self.WINDOW
         self.notes = tuple((tick * self.TICK, (key,)) for tick, key in zip(self.TICKS, self.PATTERN))
         self.arrival = self.started + self.notes[0][0]
         music = getattr(self.assets, 'osm_music', None)
@@ -59,7 +60,7 @@ class OsmMode(MenuMode):
 
     def update(self, now):
         self.now = now
-        while self.index < len(self.notes) and now > self.arrival + self.WINDOW + 1e-9:
+        while self.index < len(self.notes) and now > self.arrival + self.window + 1e-9:
             self.feedback = '놓침'
             self.next_note()
 
@@ -74,7 +75,7 @@ class OsmMode(MenuMode):
         now = self.framework.clock()
         if self.index == len(self.notes):
             # 마지막 박의 음악이 끝난 다음에 목록으로 돌아간다.
-            if not self.embedded and event.key == SDLK_RIGHT and now >= self.started + self.DURATION:
+            if not self.embedded and event.key == SDLK_RIGHT and now >= self.started + self.song_duration:
                 # 이스터에그와 디버그 연습은 각각 진입한 메뉴로 돌아간다.
                 target = 'start_mode' if self.framework.previous_mode == 'start_mode' else 'instrument_mode'
                 self.framework.change_mode(target)
@@ -82,7 +83,7 @@ class OsmMode(MenuMode):
         self.update(now)
         if self.index == len(self.notes):
             return
-        on_time = abs(now - self.arrival) <= self.WINDOW + 1e-9
+        on_time = abs(now - self.arrival) <= self.window + 1e-9
         if event.key in self.notes[self.index][1] and on_time:
             # 지정된 키를 같은 판정 창 안에서 모두 눌러야 성공으로 센다.
             self.hit_keys.add(event.key)
