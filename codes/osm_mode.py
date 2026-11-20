@@ -11,7 +11,7 @@ from codes.rhythm import Rhythm
 
 class OsmMode(MenuMode):
     CENTER = (300, 300)
-    SPEED = 1.5  # 채보 박자와 화살표 이동에 같은 배속을 적용한다.
+    SPEED = 1.25  # 채보 박자와 화살표 이동에 같은 배속을 적용한다.
     TRAVEL = .5 / SPEED
     RADIUS = 180
     HIT_RADIUS = 34  # 기존 67픽셀의 절반을 정수 픽셀로 반올림한다.
