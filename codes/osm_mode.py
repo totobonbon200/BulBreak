@@ -11,15 +11,16 @@ from codes.rhythm import Rhythm
 
 class OsmMode(MenuMode):
     CENTER = (300, 300)
-    TRAVEL = 0.5
+    SPEED = 1.5  # 채보 박자와 화살표 이동에 같은 배속을 적용한다.
+    TRAVEL = .5 / SPEED
     RADIUS = 180
     HIT_RADIUS = 34  # 기존 67픽셀의 절반을 정수 픽셀로 반올림한다.
-    SUCCESS_SECONDS = 0.2
+    SUCCESS_SECONDS = .2 / SPEED
     # 입력과 화살표는 노트가 출발한 쪽을 가리킨다.
     DIRECTIONS = {SDLK_UP: (0, 1), SDLK_DOWN: (0, -1),
                   SDLK_LEFT: (-1, 0), SDLK_RIGHT: (1, 0)}
     # 120 BPM의 8분음표 칸에 도입·교차·마무리 구절을 배치한다.
-    TICK = .25
+    TICK = .25 / SPEED
     PATTERN = (SDLK_LEFT, SDLK_UP, SDLK_LEFT, SDLK_DOWN, SDLK_UP, SDLK_RIGHT, SDLK_DOWN, SDLK_LEFT,
                SDLK_DOWN, SDLK_RIGHT, SDLK_UP, SDLK_LEFT, SDLK_UP, SDLK_RIGHT, SDLK_DOWN, SDLK_UP,
                SDLK_RIGHT, SDLK_LEFT, SDLK_DOWN, SDLK_RIGHT, SDLK_UP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT)
