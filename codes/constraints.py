@@ -20,10 +20,10 @@ def draw_notice_title(font, title):
 class ConstraintNotice:
     DURATION = 1.0
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
-                             'scene_rotation'),
+                             'scene_rotation', 'reverse'),
                'battle_mode': ('battle_placeholder', 'battle_rhythm', CAT_CONSTRAINT,
                                'battle_building', 'battle_hidden_enemy', 'scene_rotation',
-                               'battle_explosion')}
+                               'battle_explosion', 'reverse')}
 
     def __init__(self):
         # 첫 전투를 마친 뒤부터 안내하며 새 게임에서는 초기화한다.
@@ -68,6 +68,7 @@ class ConstraintNotice:
                 'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
                 'battle_hidden_enemy': '적 준비 표시는 X · 주인공 화살표와 적 체력 숨김',
                 'scene_rotation': '배경 위의 플레이 요소가 계속 회전합니다',
+                'reverse': '위·아래와 왼쪽·오른쪽 방향키가 서로 바뀝니다',
                 CAT_CONSTRAINT: f'{"미로" if mode == "maze_mode" else "전투"} 시야를 가리는 고양이',
                 'battle_rhythm': '두 패턴 따라 입력 · 실패한 패턴마다 체력 1 감소'}.get(self.selected, '')
 
@@ -94,5 +95,6 @@ class ConstraintNotice:
                 'battle_explosion': '[전투] 터질듯한 과제???',
                 'battle_hidden_enemy': '[전투] 내맘인데?',
                 'scene_rotation': '[미로/전투] 세상이 미쳐 돌아가는구나',
+                'reverse': '[미로/전투] 리버스',
                 CAT_CONSTRAINT: '고양이다아아아아',
                 'battle_placeholder': '[전투] 기본', 'battle_rhythm': '[전투] 리듬 지옥'}.get(self.selected, '')
