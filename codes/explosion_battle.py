@@ -6,6 +6,7 @@ from codes.animation import draw_frame
 class ExplosionBattle:
     TARGET = 15
     EFFECT_SECONDS = .3
+    RESULT_SECONDS = .5  # 결과 이미지의 표시 시간을 타격 잔상과 분리한다.
 
     def __init__(self, now, duration):
         self.deadline, self.hits = now + duration, []
@@ -26,7 +27,7 @@ class ExplosionBattle:
         return False
 
     def showing_result(self, now):
-        return self.result_at is not None and now < self.result_at + self.EFFECT_SECONDS
+        return self.result_at is not None and now < self.result_at + self.RESULT_SECONDS
 
     def draw(self, assets, now):
         # 판정이 끝나면 적 위치의 과제를 결과 이미지로 바꾼다.
