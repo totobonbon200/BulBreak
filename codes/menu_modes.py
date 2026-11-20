@@ -107,8 +107,18 @@ class StartMenu(AnimatedSelectionMenu):
         self.image = image
         self.menu_image = menu_image
         self.index = 0
+        self.down_presses = 0
         self.progress = [0.0] * len(self.OPTIONS)
         self.last_update = None
+
+    def select(self, key):
+        super().select(key)
+        # 공통 입력 필터를 통과한 아래 키만 세고 이번 실행 동안 해금을 유지한다.
+        if key == SDLK_DOWN and self.down_presses < 25:
+            self.down_presses += 1
+            if self.down_presses == 25:
+                self.OPTIONS += (('어려운거?', 'osm_mode'),)
+                self.progress.append(0.0)
 
     def confirm_selection(self):
         self.framework.change_mode(self.OPTIONS[self.index][1])
