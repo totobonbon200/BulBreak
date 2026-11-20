@@ -11,7 +11,7 @@ from codes.maze_gamemode import MazeMode
 from codes.battle import BattleMode
 from codes.cat_constraint import CatEffect
 from codes.cat_video import LoopingVideo
-from codes.clap_sound import load_clap, load_glass_break
+from codes.clap_sound import load_clap, load_explosion, load_glass_break
 from codes.game_framework import GameFramework
 from codes.menu_modes import create_menus
 from codes.osm_mode import OsmMode
@@ -29,6 +29,13 @@ class Assets:
             clap_volume = self.clap_sound.get_volume() if self.clap_sound is not None else 128
             self.go_sound.set_volume(round(clap_volume * .85))
         root = Path(__file__).resolve().parents[1]
+        self.explosion_sound = load_explosion()
+        # 사용자 제공 PNG가 있는 경우에만 읽고, 없는 경우 효과 시트를 사용한다.
+        self.explosion_images = {}
+        for name in ('explode', 'exploded', 'notexploded'):
+            path = root / 'resources' / f'{name}.png'
+            if path.is_file():
+                self.explosion_images[name] = load_image(str(path))
         self.main_image = load_image(str(root / 'resources/Main.png'))  # 시작 화면 로고
         self.menu_image = load_image(str(root / 'resources/Menu.png'))  # 시작·게임 공용 패널
         self.maze_sheet = load_image(str(root / 'resources/maze_800x400.png'))
