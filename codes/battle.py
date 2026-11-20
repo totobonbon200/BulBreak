@@ -319,7 +319,13 @@ class BattleMode:
                    x, y, size, size, rotation=self.failure_rotation())
 
     def draw(self):
-        if self.building is None:
+        if self.explosion is not None:
+            # 메뉴를 그리기 전에 과제와 타격 잔상을 모두 표시한다.
+            self.explosion.draw(self.assets, self.now)
+            self.draw_player(240, 200, 130)
+            arrow = self.assets.yellow_arrow_sheet
+            draw_frame(arrow, 1, 4, (0, 1), 341, 200, 65, 260 * arrow.h / arrow.w)
+        elif self.building is None:
             self.draw_standard_scene()
         else:
             self.building.draw(self.assets)
