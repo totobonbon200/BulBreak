@@ -59,6 +59,11 @@ class OsmMode(MenuMode):
         if music is not None:
             music.play()  # 채보 시계를 기록한 순간부터 같은 박자의 음악을 재생한다.
 
+    def exit(self):
+        if self.post_started and self.post_music is not None:
+            self.post_music.stop()  # 곡 도중 창을 닫을 때도 재생을 멈춘다.
+        super().exit()
+
     def next_note(self):
         # 입력 시각과 관계없이 다음 노트는 원래 박자에 도착한다.
         self.index += 1

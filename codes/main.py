@@ -16,6 +16,7 @@ from codes.clap_sound import load_osm_music
 from codes.game_framework import GameFramework
 from codes.menu_modes import create_menus
 from codes.osm_mode import OsmMode
+from codes.osm_post import load_post
 from codes.tutorial_mode import TutorialMode
 
 
@@ -32,6 +33,7 @@ class Assets:
         root = Path(__file__).resolve().parents[1]
         self.explosion_sound = load_explosion()
         self.osm_music = load_osm_music(OsmMode.TICK, OsmMode.TICKS)
+        self.osm_post = load_post(root / 'tests')  # 이스터에그용 사용자 파일을 선택적으로 읽는다.
         self.page_turn_sound = load_page_turn()  # 폭발 제약의 타격음은 한 번만 로드한다.
         # 사용자 제공 PNG가 있는 경우에만 읽고, 없는 경우 효과 시트를 사용한다.
         self.explosion_images = {}
