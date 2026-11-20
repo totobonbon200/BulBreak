@@ -4,14 +4,17 @@
     # 이전모드를 저장해 이것으로 처음으로 전환되는지, 전환되는지 확인
     # 이곳에서는 초기화, 모드전환을 관리할 것
 """모드 초기화와 전환을 관리한다."""
+from copy import copy
 from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.menu_modes import GameOverMenu
 from codes.scene_rotation import SceneRotation
-from pico2d import get_time
+from pico2d import SDL_KEYDOWN, SDL_KEYUP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_UP, get_time
 
 
 class GameFramework:
+    REVERSED_KEYS = {SDLK_UP: SDLK_DOWN, SDLK_DOWN: SDLK_UP,
+                     SDLK_LEFT: SDLK_RIGHT, SDLK_RIGHT: SDLK_LEFT}
     TIMED_MODES = ('maze_mode', 'battle_mode')
     MODES = ('start_mode', 'instrument_mode', 'guide_mode', 'maze_mode',
              'battle_mode', 'osm_mode', 'tutorial_mode', 'result_mode', 'quit_mode')
@@ -127,6 +130,11 @@ class GameFramework:
             if now >= self.game_over_since + .5:
                 self.game_over_menu.handle_event(event)
             return
+        # 리버스 플레이에서는 누름과 뗌에 같은 반대 방향을 전달한다.
+        if (self.state in self.TIMED_MODES and 'reverse' in self.notice.active
+                and event.type in (SDL_KEYDOWN, SDL_KEYUP)):
+            event = copy(event)
+            event.key = self.REVERSED_KEYS.get(event.key, event.key)
         self.modes[self.state].handle_event(event)
         self.note_game_over()
 
