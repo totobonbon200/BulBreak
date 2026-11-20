@@ -41,6 +41,14 @@ class ExplosionBattle:
             if 0 <= progress < 1:
                 self.draw_image(assets, 'explode', 350 + 380 * progress, 1 - progress)
 
+    def draw_result(self, assets, now):
+        if self.showing_result(now):
+            # 초반에 빠르게 확대하고 전환 직전까지 부드럽게 커진다.
+            progress = (now - self.result_at) / self.RESULT_SECONDS
+            size = 150 + 210 * (1 - (1 - progress) ** 2)
+            name = 'exploded' if len(self.hits) == self.TARGET else 'notexploded'
+            self.draw_image(assets, name, 350, 1.0, size)
+
     def draw_image(self, assets, name, x, opacity, size=150):
         image = assets.explosion_images.get(name)
         if image is not None:
