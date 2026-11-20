@@ -334,6 +334,8 @@ class BattleMode:
             size = self.building.PLAYER_SIZE
             self.draw_player(self.building.CENTER_X, self.building.feet + size / 2, size)
         self.draw_status()
+        if self.explosion is not None:
+            self.explosion.draw_result(self.assets, self.now)  # 결과는 메뉴와 전투 이미지 위에 그린다.
 
     def draw_standard_scene(self):
         draw_frame(self.assets.enemy_sheet, 4, 4, self.enemy.animation.frame(self.now),

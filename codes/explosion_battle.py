@@ -31,11 +31,8 @@ class ExplosionBattle:
         return self.result_at is not None and now < self.result_at + self.RESULT_SECONDS
 
     def draw(self, assets, now):
-        # 판정이 끝나면 적 위치의 과제를 결과 이미지로 바꾼다.
-        name = 'explode'
-        if self.result_at is not None:
-            name = 'exploded' if len(self.hits) == self.TARGET else 'notexploded'
-        self.draw_image(assets, name, 350, 1.0)
+        if self.result_at is None:
+            self.draw_image(assets, 'explode', 350, 1.0)
         for hit in self.hits:
             progress = (now - hit) / self.EFFECT_SECONDS
             if 0 <= progress < 1:
