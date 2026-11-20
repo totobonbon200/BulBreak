@@ -6,12 +6,12 @@ from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.hud import info_text, text
 
 
-def draw_start_panel(image, x, y, color, opacity=1.0):
+def draw_start_panel(image, x, y, color, opacity=1.0, *, height):
     # 패널을 오른쪽으로 48픽셀 늘리고, 그리기 뒤 공용 이미지의 색과 투명도를 복원한다.
     SDL_SetTextureColorMod(image.texture, *color)
     image.opacify(opacity)
     try:
-        image.draw(x + 24, y, 460, 52)
+        image.draw(x + 24, y, 460, height)
     finally:
         image.opacify(1.0)
         SDL_SetTextureColorMod(image.texture, 255, 255, 255)
@@ -23,13 +23,13 @@ def draw_panel_choice(font, image, y, label, progress, rows_below, *, left=False
     x = -40 + offset if left else 663 - offset
     # 37픽셀 경사와 28픽셀 행 이동 차이를 반영하고 세로 간격을 닫는다.
     x -= round((9 if left else 65) * join)
-    y -= round((1 if left else 11) * join)
+    height = 53 if left else 63  # 행 간격과 높이를 맞추고 y 좌표를 고정한다.
     color = (255, round(255 - 35 * progress), round(255 * (1 - progress)))
     if image is not None:
         if progress < 1:
-            draw_start_panel(image, x, y, (255, 255, 255))
+            draw_start_panel(image, x, y, (255, 255, 255), height=height)
         if progress > 0:
-            draw_start_panel(image, x, y, (255, 220, 0), progress)
+            draw_start_panel(image, x, y, (255, 220, 0), progress, height=height)
     font.draw(x + 64 if left else x - 153, y, label, color)
 
 
