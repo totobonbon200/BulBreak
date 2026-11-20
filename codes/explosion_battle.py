@@ -43,3 +43,12 @@ class ExplosionBattle:
         image = assets.explosion_images.get(name)
         if image is not None:
             self.draw_sprite(image, x, opacity)
+
+    def draw_sprite(self, image, x, opacity):
+        # 원본 비율을 유지하고 다음 프레임에 쓸 불투명도를 복원한다.
+        scale = 150 / max(image.w, image.h)
+        image.opacify(opacity)
+        try:
+            image.draw(x, 360, image.w * scale, image.h * scale)
+        finally:
+            image.opacify(1.0)
