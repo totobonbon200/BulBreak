@@ -61,13 +61,13 @@ class OsmMode(MenuMode):
         if event.key in self.held or getattr(event, 'repeat', False):
             return
         self.held.add(event.key)
-        if self.hits == len(self.PATTERN):
+        if self.index == len(self.PATTERN):
             if event.key == SDLK_RIGHT:
                 self.framework.change_mode('instrument_mode')
             return
         now = self.framework.clock()
         on_time = Rhythm.is_on_time(now, self.arrival)
-        if event.key == self.PATTERN[self.hits] and on_time:
+        if event.key == self.PATTERN[self.index] and on_time:
             play_go_sound(self.assets)  # 정확한 노트 입력에만 전구 파열음을 재생한다.
             self.hits += 1
             self.success_until = now + self.SUCCESS_SECONDS
@@ -91,8 +91,9 @@ class OsmMode(MenuMode):
         info_text(self.assets.notice_font, 100, 550, self.title)
         info_text(self.font, 530, 400, f'성공 {self.hits}/{len(self.PATTERN)}')
         info_text(self.font, 530, 360, '화살표가 원에 닿을 때 방향키')
-        if self.hits == len(self.PATTERN):
-            info_text(self.font, 530, 320, '클리어 · 오른쪽으로 복귀')
+        if self.index == len(self.PATTERN):
+            result = '클리어' if self.hits * 4 >= len(self.PATTERN) * 3 else '종료'
+            info_text(self.font, 530, 320, f'{result} · 오른쪽으로 복귀')
         else:
             info_text(self.font, 530, 320, self.feedback)
             self.draw_note()
