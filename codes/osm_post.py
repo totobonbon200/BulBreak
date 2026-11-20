@@ -25,3 +25,8 @@ def load_post(directory):
             return read_chart(chart), load_music(str(audio))
         except (OSError, ValueError, KeyError):
             return None  # 제공 파일이나 오디오가 없으면 기본 OSM을 사용한다.
+
+
+def play_post(music, elapsed):
+    # 프레임이 늦게 도착해도 음악과 채보를 같은 시각에서 시작한다.
+    return Mix_FadeInMusicPos(music.music, 0, 0, START + elapsed) == 0
