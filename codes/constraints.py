@@ -22,7 +22,8 @@ class ConstraintNotice:
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
                              'scene_rotation'),
                'battle_mode': ('battle_placeholder', 'battle_rhythm', CAT_CONSTRAINT,
-                               'battle_building', 'battle_hidden_enemy', 'scene_rotation')}
+                               'battle_building', 'battle_hidden_enemy', 'scene_rotation',
+                               'battle_explosion')}
 
     def __init__(self):
         # 첫 전투를 마친 뒤부터 안내하며 새 게임에서는 초기화한다.
@@ -64,6 +65,7 @@ class ConstraintNotice:
                 'maze_osm': '화살표가 원에 닿을 때 방향키를 8번 맞히세요',
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
+                'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
                 'battle_hidden_enemy': '적 준비 표시는 X · 주인공 화살표와 적 체력 숨김',
                 'scene_rotation': '배경 위의 플레이 요소가 계속 회전합니다',
                 CAT_CONSTRAINT: f'{"미로" if mode == "maze_mode" else "전투"} 시야를 가리는 고양이',
@@ -89,6 +91,7 @@ class ConstraintNotice:
                 'maze_bomber': '[미로] 봄버맨',
                 'maze_osm': '[미로] OSM',
                 'battle_building': '[전투] 건물부수기',
+                'battle_explosion': '[전투] 터질듯한 과제???',
                 'battle_hidden_enemy': '[전투] 내맘인데?',
                 'scene_rotation': '[미로/전투] 세상이 미쳐 돌아가는구나',
                 CAT_CONSTRAINT: '고양이다아아아아',
