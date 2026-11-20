@@ -144,6 +144,14 @@ class BattleMode:
             return
         if self.cleared:
             return
+        if self.explosion is not None:
+            # 공통 키 반복 필터를 통과한 오른쪽 입력만 타격으로 센다.
+            self.now = get_time()
+            if event.key == SDLK_RIGHT and self.explosion.press(self.now):
+                self.successes += 1
+                self.display_action('attack', 'right')
+                self.update(self.now)
+            return
         if self.building is not None:
             self.handle_building(event.key)
             return
