@@ -167,5 +167,6 @@ class GameFramework:
             cats.draw_cats(now)
         if self.notice.pending is not None:
             self.notice.draw(self.modes[self.state].assets.notice_font)
+            self.notice.draw_result(self.modes[self.state].assets, now)
         if self.game_over_active:
             self.game_over_menu.draw()

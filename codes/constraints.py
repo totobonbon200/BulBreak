@@ -1,8 +1,10 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md의 최신 기준을 확인한다.
 """무작위 단일 제약과 전환 안내를 관리한다."""
+from codes.animation import draw_frame
 from codes.hud import panel, info_text
 from codes.maze_bomber import BomberRound
 from ctypes import byref, c_int
+from math import radians
 from sdl2.sdlttf import TTF_SizeUTF8
 import random
 
@@ -71,6 +73,13 @@ class ConstraintNotice:
         if self.pending is not None:
             panel(100, 100, 500, 500, dark=True, outline=False)
             draw_notice_title(font, self.title())
+
+    def draw_result(self, assets, now):
+        if self.start_health is not None:
+            elapsed = now - self.pending[1]  # 안내 시간을 기준으로 왼쪽으로 이동한다.
+            angle = (-5, 5)[int(elapsed / .3) % 2]
+            draw_frame(assets.result_sheet, 2, 4, (1, min(self.success_streak + 1, 3)),
+                       420 - 240 * elapsed / self.DURATION, 220, 112, 112, radians(angle))
 
     def title(self):
         # 전환 안내와 디버그 메뉴가 같은 제약 이름을 표시한다.
