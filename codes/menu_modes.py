@@ -117,9 +117,11 @@ class StartMenu(AnimatedSelectionMenu):
         if self.image is not None:
             scale = min(440 / self.image.w, 250 / self.image.h)
             self.image.draw(256, 465, self.image.w * scale, self.image.h * scale)
-        # 네 항목을 오른쪽 아래에 쌓는다.
+        # 마지막 항목이 화면 안에 들어오도록 아래에서부터 행 위치를 정한다.
         for index, (label, _) in enumerate(self.OPTIONS):
-            draw_panel_choice(self.font, self.menu_image, 256 - index * 63, label, self.progress[index], 3 - index)
+            rows_below = len(self.OPTIONS) - 1 - index
+            draw_panel_choice(self.font, self.menu_image, 67 + rows_below * 63,
+                              label, self.progress[index], rows_below)
 
 
 class GameOverMenu(AnimatedSelectionMenu):
