@@ -18,8 +18,13 @@ class OsmMode(MenuMode):
     # 입력과 화살표는 노트가 출발한 쪽을 가리킨다.
     DIRECTIONS = {SDLK_UP: (0, 1), SDLK_DOWN: (0, -1),
                   SDLK_LEFT: (-1, 0), SDLK_RIGHT: (1, 0)}
-    PATTERN = (SDLK_RIGHT, SDLK_DOWN, SDLK_LEFT, SDLK_UP,
-               SDLK_LEFT, SDLK_DOWN, SDLK_RIGHT, SDLK_UP)
+    # 120 BPM의 8분음표 칸에 도입·교차·마무리 구절을 배치한다.
+    TICK = .25
+    PATTERN = (SDLK_LEFT, SDLK_UP, SDLK_LEFT, SDLK_DOWN, SDLK_UP, SDLK_RIGHT, SDLK_DOWN, SDLK_LEFT,
+               SDLK_DOWN, SDLK_RIGHT, SDLK_UP, SDLK_LEFT, SDLK_UP, SDLK_RIGHT, SDLK_DOWN, SDLK_UP,
+               SDLK_RIGHT, SDLK_LEFT, SDLK_DOWN, SDLK_RIGHT, SDLK_UP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT)
+    TICKS = (2, 6, 10, 12, 14, 18, 22, 24, 26, 28, 29, 30,
+             32, 34, 35, 36, 38, 40, 41, 42, 44, 45, 46, 47)
 
     def __init__(self, assets):
         super().__init__(assets.font, '[미로] OSM', (), {})
