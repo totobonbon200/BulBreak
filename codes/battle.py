@@ -278,7 +278,10 @@ class BattleMode:
         self.now = now
         if self.is_game_over or self.cleared:
             return
-        if self.rhythm is not None:
+        if self.explosion is not None:
+            # 폭발 제약에서는 시간 초과 자체가 한 차례의 결과 판정이 된다.
+            self.update_explosion(now)
+        elif self.rhythm is not None:
             self.update_rhythm(now)
         else:
             self.rules.update(now)
