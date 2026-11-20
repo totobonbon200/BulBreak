@@ -28,6 +28,7 @@ class ConstraintNotice:
         self.pending = None
         self.active = set()  # 현재 선택한 제약 하나만 보관한다.
         self.selected = None
+        self.start_health, self.success_streak = None, 0  # 직전 제약의 시작 체력과 연속 성공을 기록한다.
 
     def reset(self):
         self.__init__()

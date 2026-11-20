@@ -53,6 +53,9 @@ class GameFramework:
         if name == 'instrument_mode' or (name == 'maze_mode' and self.state not in self.TIMED_MODES):
             self.notice.reset()
         if self.notice.begin(self.state, name, self.clock()):
+            if self.notice.start_health is not None:
+                survived = self._constraint_health() >= self.notice.start_health
+                self.notice.success_streak = self.notice.success_streak + 1 if survived else 0
             return
         self._change_mode(name)
 
@@ -86,7 +89,13 @@ class GameFramework:
         mode = self.modes[self.state]
         first_visit = self.state not in self.visited
         mode.enter(first_visit)
+        if self.state in self.TIMED_MODES and self.notice.enabled and self.notice.active:
+            self.notice.start_health = self._constraint_health()
         self.visited.add(self.state)
+
+    def _constraint_health(self):
+        mode = self.modes[self.state]
+        return (mode.player.rules if self.state == 'maze_mode' else mode.rules).health
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
