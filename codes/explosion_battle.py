@@ -1,5 +1,6 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 """터질듯한 과제의 입력 제한 시간과 타격을 관리한다."""
+from codes.animation import draw_frame
 
 
 class ExplosionBattle:
@@ -26,3 +27,10 @@ class ExplosionBattle:
 
     def showing_result(self, now):
         return self.result_at is not None and now < self.result_at + self.EFFECT_SECONDS
+
+    def draw(self, assets, now):
+        # 판정이 끝나면 적 위치의 과제를 결과 이미지로 바꾼다.
+        name = 'explode'
+        if self.result_at is not None:
+            name = 'exploded' if len(self.hits) == self.TARGET else 'notexploded'
+        self.draw_image(assets, name, 350, 1.0)
