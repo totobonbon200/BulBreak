@@ -111,11 +111,13 @@ class OsmMode(MenuMode):
         else:
             info_text(self.font, 530, 320, self.feedback)
             # 먼저 도착하는 노트의 뒤에 다음 노트도 미리 보여 준다.
-            for index in range(self.index, len(self.PATTERN)):
-                remaining = self.started + self.TICKS[index] * self.TICK - self.now
+            for index in range(self.index, len(self.notes)):
+                time, keys = self.notes[index]
+                remaining = self.started + time - self.now
                 if remaining > self.TRAVEL:
                     break
-                self.draw_note(self.PATTERN[index], remaining)
+                for key in keys:
+                    self.draw_note(key, remaining)
 
     def draw_note(self, key, remaining):
         dx, dy = self.DIRECTIONS[key]
