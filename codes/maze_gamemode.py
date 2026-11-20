@@ -134,6 +134,13 @@ class MazeMode:
     def update(self, now):
         self.now = now
         self.transitioned = False
+        if self.osm is not None:
+            # 미로 타이머를 멈추고, 곡이 끝난 뒤 결과를 잠깐 보여 준다.
+            self.osm.update(now)
+            if now >= self.osm.started + self.osm.DURATION + .4:
+                self.osm = None
+                self.complete_maze()
+            return
         if self.bomber is not None:
             self.player.rules.last_update = now  # 폭탄 제약이 무행동 피해를 대신한다.
         self.player.update(now)
