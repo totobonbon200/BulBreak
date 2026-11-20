@@ -61,6 +61,8 @@ def load_explosion():
         signal = .55 * math.sin(math.tau * (105 - 135 * t) * t) + .35 * noise.uniform(-1, 1)
         samples.append(round(32767 * signal * math.exp(-24 * t)))
     return load_pcm(samples, rate)
+
+
 def load_pcm(samples, rate):
     # 로드 후 PCM은 믹서가 보관하므로 임시 파일은 바로 정리한다.
     with TemporaryDirectory(prefix='bulbreak-sound-') as directory:
