@@ -8,6 +8,7 @@ from codes.maze_darkness import draw_darkness, draw_exit_hint
 from codes.clap_sound import play_go_sound
 from codes.cross_maze import CrossMaze
 from codes.hud import draw_hud
+from codes.osm_mode import OsmMode
 from codes.character import Character
 
 
@@ -19,6 +20,7 @@ class MazeMode:
         self.reset(get_time())
 
     def reset(self, now):
+        self.osm = None
         self.size = 6
         self.completed = 0
         self.score = 0
@@ -61,6 +63,9 @@ class MazeMode:
         self.held.clear()
 
     def handle_event(self, event):
+        if self.osm is not None:
+            self.osm.handle_event(event)
+            return
         directions = {SDLK_UP: (-1, 0), SDLK_DOWN: (1, 0),
                       SDLK_LEFT: (0, -1), SDLK_RIGHT: (0, 1)}
         if event.type == SDL_KEYUP:
@@ -146,6 +151,9 @@ class MazeMode:
         self.complete_maze()
 
     def draw(self):
+        if self.osm is not None:
+            self.osm.draw()
+            return
         sheet, font = self.assets.maze_sheet, self.assets.font
         # 봄버맨은 폭발 판정으로 완료하므로 도착점도 일반 통로로 그린다.
         self.maze.draw(sheet, font, self.now, show_exit=self.bomber is None and not self.darkness)
