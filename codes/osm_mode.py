@@ -57,7 +57,7 @@ class OsmMode(MenuMode):
 
     def update(self, now):
         self.now = now
-        while self.index < len(self.PATTERN) and now > self.arrival + self.WINDOW + 1e-9:
+        while self.index < len(self.notes) and now > self.arrival + self.WINDOW + 1e-9:
             self.feedback = '놓침'
             self.next_note()
 
@@ -70,7 +70,7 @@ class OsmMode(MenuMode):
             return
         self.held.add(event.key)
         now = self.framework.clock()
-        if self.index == len(self.PATTERN):
+        if self.index == len(self.notes):
             # 마지막 박의 음악이 끝난 다음에 목록으로 돌아간다.
             if not self.embedded and event.key == SDLK_RIGHT and now >= self.started + self.DURATION:
                 # 이스터에그와 디버그 연습은 각각 진입한 메뉴로 돌아간다.
@@ -78,10 +78,10 @@ class OsmMode(MenuMode):
                 self.framework.change_mode(target)
             return
         self.update(now)
-        if self.index == len(self.PATTERN):
+        if self.index == len(self.notes):
             return
         on_time = abs(now - self.arrival) <= self.WINDOW + 1e-9
-        if event.key == self.PATTERN[self.index] and on_time:
+        if event.key in self.notes[self.index][1] and on_time:
             play_go_sound(self.assets)  # 정확한 노트 입력에만 전구 파열음을 재생한다.
             self.hits += 1
             self.success_until = now + self.SUCCESS_SECONDS
