@@ -41,7 +41,7 @@ class OsmMode(MenuMode):
         self.started = self.now
         self.arrival = self.started + self.TICKS[0] * self.TICK
 
-    def next_note(self, now):
+    def next_note(self):
         # 입력 시각과 관계없이 다음 노트는 원래 박자에 도착한다.
         self.index += 1
         if self.index < len(self.PATTERN):
@@ -49,9 +49,9 @@ class OsmMode(MenuMode):
 
     def update(self, now):
         self.now = now
-        if self.hits < len(self.PATTERN) and now > self.arrival + Rhythm.WINDOW:
-            self.feedback = '놓침 · 다시 시도'
-            self.next_note(now)
+        while self.index < len(self.PATTERN) and now > self.arrival + Rhythm.WINDOW:
+            self.feedback = '놓침'
+            self.next_note()
 
     def handle_event(self, event):
         if event.type == SDL_KEYUP:
@@ -72,7 +72,7 @@ class OsmMode(MenuMode):
             self.hits += 1
             self.success_until = now + self.SUCCESS_SECONDS
             self.feedback = '성공'
-            self.next_note(now)
+            self.next_note()
         elif now >= self.arrival - self.TRAVEL:
             self.feedback = '화살표 방향과 타이밍을 맞추세요'
 
