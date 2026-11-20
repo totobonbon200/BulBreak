@@ -73,6 +73,16 @@ def load_page_turn():
     return load_pcm(samples, rate)
 
 
+def load_osm_music(tick, note_ticks):
+    rate, melody = 22050, (220, 262, 330, 294, 349, 330, 262, 196)
+    samples, count = array('h'), round(rate * tick)
+    for step in range(note_ticks[-1] + 1):
+        frequency, gain = melody[step % len(melody)], 5600 if step in note_ticks else 2900  # 노트 박에 강세
+        samples.extend(round(gain * math.sin(math.tau * frequency * i / rate) * (1 - i / count) ** 2)
+                       for i in range(count))
+    return load_pcm(samples, rate)
+
+
 def load_pcm(samples, rate):
     # 로드 후 PCM은 믹서가 보관하므로 임시 파일은 바로 정리한다.
     with TemporaryDirectory(prefix='bulbreak-sound-') as directory:
