@@ -154,7 +154,8 @@ class ConstraintMenu(AnimatedSelectionMenu):
                ('maze_mode', 'maze_bomber'), ('maze_mode', 'maze_placeholder'),
                ('osm_mode', 'maze_osm'), ('battle_mode', 'battle_hidden_enemy'),
                ('maze_mode', 'scene_rotation'), ('battle_mode', 'scene_rotation'),
-               ('battle_mode', 'battle_explosion'))
+               ('battle_mode', 'battle_explosion'),
+               ('maze_mode', 'reverse'), ('battle_mode', 'reverse'))
 
     def __init__(self, font, menu_image=None):
         super().__init__(font, '디버그모드', ['위·아래: 제약 선택 / 왼쪽: 플레이 / 오른쪽: 시작 화면'],
@@ -172,7 +173,7 @@ class ConstraintMenu(AnimatedSelectionMenu):
         # 미로·전투 공통 제약은 실행할 모드를 제목에 표시한다.
         self.preview.selected = key
         title = self.preview.title()
-        if key not in (CAT_CONSTRAINT, 'scene_rotation'):
+        if key not in (CAT_CONSTRAINT, 'scene_rotation', 'reverse'):
             return title
         mode = '미로' if target == 'maze_mode' else '전투'
         return f'[{mode}] {title.removeprefix("[미로/전투] ")}'
