@@ -34,14 +34,18 @@ class OsmMode(MenuMode):
         super().enter(first_visit)
         # 목록에서 다시 시작하면 첫 노트부터 진행한다.
         self.hits = 0
+        self.index = 0
         self.feedback = ''
         self.now = self.framework.clock()
         self.success_until = self.now
-        self.arrival = self.now + self.TRAVEL
+        self.started = self.now
+        self.arrival = self.started + self.TICKS[0] * self.TICK
 
     def next_note(self, now):
-        # 결과를 잠깐 보여 준 뒤 다음 노트가 바깥에서 출발한다.
-        self.arrival = now + self.TRAVEL + 0.2
+        # 입력 시각과 관계없이 다음 노트는 원래 박자에 도착한다.
+        self.index += 1
+        if self.index < len(self.PATTERN):
+            self.arrival = self.started + self.TICKS[self.index] * self.TICK
 
     def update(self, now):
         self.now = now
