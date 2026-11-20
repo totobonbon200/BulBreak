@@ -63,6 +63,15 @@ def load_explosion():
     return load_pcm(samples, rate)
 
 
+def load_page_turn():
+    # 90ms 동안 부풀었다 잦아드는 작은 잡음으로 종이의 바스락거림을 낸다.
+    rate, noise = 44100, random.Random(113)
+    length = round(rate * .09)
+    samples = array('h', (round(4800 * noise.uniform(-1, 1) * math.sin(math.pi * index / length) ** 2)
+                          for index in range(length)))
+    return load_pcm(samples, rate)
+
+
 def load_pcm(samples, rate):
     # 로드 후 PCM은 믹서가 보관하므로 임시 파일은 바로 정리한다.
     with TemporaryDirectory(prefix='bulbreak-sound-') as directory:
