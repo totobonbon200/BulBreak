@@ -6,6 +6,7 @@ from codes.animation import draw_frame
 from codes.clap_sound import play_go_sound
 from codes.hud import info_text
 from codes.menu_modes import MenuMode
+from codes.osm_post import play_post
 from codes.rhythm import Rhythm
 
 
@@ -44,6 +45,7 @@ class OsmMode(MenuMode):
         self.now = self.framework.clock()
         self.success_until = self.now
         self.started = self.now
+        self.post_music, self.post_started = None, False
         self.song_duration, self.window = self.DURATION, self.WINDOW
         self.notes = tuple((tick * self.TICK, (key,)) for tick, key in zip(self.TICKS, self.PATTERN))
         self.arrival = self.started + self.notes[0][0]
@@ -60,6 +62,12 @@ class OsmMode(MenuMode):
 
     def update(self, now):
         self.now = now
+        if self.post_music is not None and now >= self.started + self.song_duration:
+            self.post_music.stop()  # 지정된 구간의 끝에서 남은 음원을 끊는다.
+            self.post_music = None
+        if self.post_music is not None and not self.post_started and now >= self.started:
+            self.post_started = True
+            play_post(self.post_music, now - self.started)
         while self.index < len(self.notes) and now > self.arrival + self.window + 1e-9:
             self.feedback = '놓침'
             self.next_note()
