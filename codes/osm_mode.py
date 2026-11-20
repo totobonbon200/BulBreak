@@ -64,11 +64,15 @@ class OsmMode(MenuMode):
         if event.key in self.held or getattr(event, 'repeat', False):
             return
         self.held.add(event.key)
+        now = self.framework.clock()
         if self.index == len(self.PATTERN):
-            if event.key == SDLK_RIGHT:
+            # 마지막 박의 음악이 끝난 다음에 목록으로 돌아간다.
+            if event.key == SDLK_RIGHT and now >= self.started + (self.TICKS[-1] + 1) * self.TICK:
                 self.framework.change_mode('instrument_mode')
             return
-        now = self.framework.clock()
+        self.update(now)
+        if self.index == len(self.PATTERN):
+            return
         on_time = Rhythm.is_on_time(now, self.arrival)
         if event.key == self.PATTERN[self.index] and on_time:
             play_go_sound(self.assets)  # 정확한 노트 입력에만 전구 파열음을 재생한다.

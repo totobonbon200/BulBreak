@@ -62,7 +62,7 @@ class ConstraintNotice:
                 'maze_placeholder': '추가 효과 없이 출구에 도착',
                 'maze_darkness': '주인공 주변만 보이는 미로',
                 'maze_bomber': f'{BomberRound.FUSE_SECONDS:g}초 뒤 십자 폭탄 {BomberRound.BOMB_COUNT}개의 범위를 피하세요',
-                'maze_osm': '화살표가 원에 닿을 때 방향키를 8번 맞히세요',
+                'maze_osm': '박자에 맞춰 방향키 · 24노트 중 18개 성공 시 클리어',
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
                 'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
