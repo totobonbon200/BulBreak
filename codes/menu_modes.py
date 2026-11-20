@@ -17,13 +17,10 @@ def draw_start_panel(image, x, y, color, opacity=1.0):
         SDL_SetTextureColorMod(image.texture, 255, 255, 255)
 
 
-def draw_panel_choice(font, image, y, label, progress, rows_below, *, left=False, join=0.0):
+def draw_panel_choice(font, image, y, label, progress, rows_below, *, left=False):
     # 각 행의 간격과 선택 돌출을 화면 안쪽 방향으로 적용한다.
     offset = 8 * rows_below + round(36 * progress)
     x = -40 + offset if left else 663 - offset
-    # 37픽셀 경사와 28픽셀 행 이동 차이를 반영하고 세로 간격을 닫는다.
-    x -= round((9 if left else 65) * join)
-    y -= round((1 if left else 11) * join)
     color = (255, round(255 - 35 * progress), round(255 * (1 - progress)))
     if image is not None:
         if progress < 1:
@@ -90,11 +87,6 @@ class AnimatedSelectionMenu(SelectionMenu):
         for index, progress in enumerate(self.progress):
             self.progress[index] = min(1.0, progress + step) if index == self.index else max(0.0, progress - step)
 
-
-    def draw_option(self, index, y, label, rows_below, *, left=False):
-        join = self.progress[index + 1] if rows_below else 0.0
-        draw_panel_choice(self.font, self.menu_image, y, label, self.progress[index],
-                          rows_below, left=left, join=join)
 
     def draw_paged_options(self, count, label_for):
         # 선택 항목이 속한 10개 묶음만 왼쪽 목록에 그린다.
