@@ -96,17 +96,16 @@ class OsmMode(MenuMode):
             info_text(self.font, 530, 320, f'{result} · 오른쪽으로 복귀')
         else:
             info_text(self.font, 530, 320, self.feedback)
-            self.draw_note()
+            self.draw_note(self.PATTERN[self.index], self.arrival - self.now)
 
-    def draw_note(self):
-        remaining = self.arrival - self.now
+    def draw_note(self, key, remaining):
         if remaining > self.TRAVEL:
             return
-        dx, dy = self.DIRECTIONS[self.PATTERN[self.hits]]
+        dx, dy = self.DIRECTIONS[key]
         distance = self.HIT_RADIUS + (self.RADIUS - self.HIT_RADIUS) * remaining / self.TRAVEL
         x, y = self.CENTER
         x, y = round(x + dx * distance), round(y + dy * distance)
-        column = (SDLK_LEFT, SDLK_RIGHT, SDLK_UP, SDLK_DOWN).index(self.PATTERN[self.hits])
+        column = (SDLK_LEFT, SDLK_RIGHT, SDLK_UP, SDLK_DOWN).index(key)
         for radius in range(20, 23):  # 화살표와 같은 빨강으로 원을 3픽셀 두께로 그린다.
             draw_circle(x, y, radius, 255, 0, 0)
         draw_frame(self.assets.effect_sheet, 2, 4, (1, column), x, y, 65, 65)
