@@ -34,3 +34,12 @@ class ExplosionBattle:
         if self.result_at is not None:
             name = 'exploded' if len(self.hits) == self.TARGET else 'notexploded'
         self.draw_image(assets, name, 350, 1.0)
+        for hit in self.hits:
+            progress = (now - hit) / self.EFFECT_SECONDS
+            if 0 <= progress < 1:
+                self.draw_image(assets, 'explode', 350 + 380 * progress, 1 - progress)
+
+    def draw_image(self, assets, name, x, opacity):
+        image = assets.explosion_images.get(name)
+        if image is not None:
+            self.draw_sprite(image, x, opacity)
