@@ -301,6 +301,16 @@ class BattleMode:
             self.visual_state = 'idle'
             self.player_animation = self.make_player_animation('idle', self.player_direction)
 
+    def update_explosion(self, now):
+        self.rules.remaining = max(0.0, self.explosion.deadline - now)
+        self.rules.last_update = now
+        if self.explosion.resolve(now):
+            if self.assets.explosion_sound is not None:
+                self.assets.explosion_sound.play()
+            if self.successes < self.CLEAR_ATTACKS:
+                self.rules.health -= 1
+        self.finish_if_cleared()
+
     def draw_player(self, x, y, size):
         # 일반 전투와 건물부수기가 같은 주인공 애니메이션을 그린다.
         attacking = self.visual_state in ('attack', 'parry')
