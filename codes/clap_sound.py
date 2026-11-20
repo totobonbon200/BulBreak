@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import wave
 from pico2d import load_wav
 
+EXPLOSION_SECONDS = .23  # 폭발음 합성과 결과 전환에 같은 길이를 사용한다.
 
 def play_go_sound(assets):
     # 오디오를 사용할 수 없을 때는 게임 진행만 유지한다.
@@ -56,7 +57,7 @@ def load_explosion():
     # 저음과 짧은 잡음을 섞어 결과 판정용 폭발음을 만든다.
     rate, noise = 44100, random.Random(23)
     samples = array('h')
-    for index in range(round(rate * .23)):
+    for index in range(round(rate * EXPLOSION_SECONDS)):
         t = index / rate
         signal = .55 * math.sin(math.tau * (105 - 135 * t) * t) + .35 * noise.uniform(-1, 1)
         samples.append(round(32767 * signal * math.exp(-24 * t)))

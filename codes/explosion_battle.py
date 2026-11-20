@@ -1,12 +1,13 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 """터질듯한 과제의 입력 제한 시간과 타격을 관리한다."""
 from codes.animation import draw_frame
+from codes.clap_sound import EXPLOSION_SECONDS
 
 
 class ExplosionBattle:
     TARGET = 15
     EFFECT_SECONDS = .3
-    RESULT_SECONDS = .5  # 결과 이미지의 표시 시간을 타격 잔상과 분리한다.
+    RESULT_SECONDS = EXPLOSION_SECONDS + .3  # 폭발음이 끝난 뒤에도 결과를 잠시 표시한다.
 
     def __init__(self, now, duration):
         self.deadline, self.hits = now + duration, []
