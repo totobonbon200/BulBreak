@@ -20,7 +20,7 @@ def draw_notice_title(font, title):
 class ConstraintNotice:
     DURATION = 1.0
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
-                             'scene_rotation', 'reverse'),
+                             'scene_rotation', 'reverse', 'maze_osm'),
                'battle_mode': ('battle_placeholder', 'battle_rhythm', CAT_CONSTRAINT,
                                'battle_building', 'battle_hidden_enemy', 'scene_rotation',
                                'battle_explosion', 'reverse')}

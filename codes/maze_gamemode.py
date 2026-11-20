@@ -58,6 +58,12 @@ class MazeMode:
             self.player.rules, self.score = self.pending_session
             self.pending_session = None
             self.player.rules.enter_maze(self.now, idle_limit=self.maze_idle_limit)
+        active = getattr(getattr(getattr(self, 'framework', None), 'notice', None), 'active', None)
+        if isinstance(active, set) and 'maze_osm' in active:
+            # OSM을 해당 미로 구간의 첫 판으로 시작한다.
+            self.osm = OsmMode(self.assets, embedded=True)
+            self.osm.framework = self.framework
+            self.osm.enter(first_visit)
 
     def exit(self):
         self.held.clear()
