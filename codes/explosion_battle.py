@@ -7,7 +7,8 @@ from codes.clap_sound import EXPLOSION_SECONDS
 class ExplosionBattle:
     TARGET = 15
     EFFECT_SECONDS = .3
-    RESULT_SECONDS = EXPLOSION_SECONDS + .3  # 폭발음이 끝난 뒤에도 결과를 잠시 표시한다.
+    GROWTH_SECONDS = EXPLOSION_SECONDS + .3
+    RESULT_SECONDS = GROWTH_SECONDS + .3  # 확대가 끝난 뒤 최종 크기를 유지한다.
 
     def __init__(self, now, duration):
         self.deadline, self.hits = now + duration, []
@@ -40,8 +41,8 @@ class ExplosionBattle:
 
     def draw_result(self, assets, now):
         if self.showing_result(now):
-            # 초반에 빠르게 확대하고 전환 직전까지 부드럽게 커진다.
-            progress = (now - self.result_at) / self.RESULT_SECONDS
+            # 확대가 끝나면 진행률을 고정해 최종 크기로 그린다.
+            progress = min(1.0, (now - self.result_at) / self.GROWTH_SECONDS)
             size = 150 + 210 * (1 - (1 - progress) ** 2)
             name = 'exploded' if len(self.hits) == self.TARGET else 'notexploded'
             self.draw_image(assets, name, 350, 1.0, size)
