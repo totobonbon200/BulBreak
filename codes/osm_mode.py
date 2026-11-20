@@ -6,7 +6,7 @@ from codes.animation import draw_frame
 from codes.clap_sound import play_go_sound
 from codes.hud import info_text
 from codes.menu_modes import MenuMode
-from codes.osm_post import play_post
+from codes.osm_post import DURATION as POST_DURATION, play_post
 from codes.rhythm import Rhythm
 
 
@@ -48,8 +48,14 @@ class OsmMode(MenuMode):
         self.post_music, self.post_started = None, False
         self.song_duration, self.window = self.DURATION, self.WINDOW
         self.notes = tuple((tick * self.TICK, (key,)) for tick, key in zip(self.TICKS, self.PATTERN))
+        post = getattr(self.assets, 'osm_post', None)
+        if post is not None and not self.embedded and getattr(self.framework, 'previous_mode', None) == 'start_mode':
+            # 첫 노트가 보이는 동안 음원 시작을 기다린다.
+            self.notes, self.post_music = post
+            self.started += self.TRAVEL
+            self.song_duration, self.window = POST_DURATION, .04
         self.arrival = self.started + self.notes[0][0]
-        music = getattr(self.assets, 'osm_music', None)
+        music = None if self.post_music is not None else getattr(self.assets, 'osm_music', None)
         if music is not None:
             music.play()  # 채보 시계를 기록한 순간부터 같은 박자의 음악을 재생한다.
 
