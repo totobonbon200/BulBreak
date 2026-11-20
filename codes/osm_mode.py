@@ -39,6 +39,7 @@ class OsmMode(MenuMode):
         # 목록에서 다시 시작하면 첫 노트부터 진행한다.
         self.hits = 0
         self.index = 0
+        self.hit_keys = set()
         self.feedback = ''
         self.now = self.framework.clock()
         self.success_until = self.now
@@ -52,6 +53,7 @@ class OsmMode(MenuMode):
     def next_note(self):
         # 입력 시각과 관계없이 다음 노트는 원래 박자에 도착한다.
         self.index += 1
+        self.hit_keys.clear()
         if self.index < len(self.notes):
             self.arrival = self.started + self.notes[self.index][0]
 
@@ -82,6 +84,10 @@ class OsmMode(MenuMode):
             return
         on_time = abs(now - self.arrival) <= self.WINDOW + 1e-9
         if event.key in self.notes[self.index][1] and on_time:
+            # 지정된 키를 같은 판정 창 안에서 모두 눌러야 성공으로 센다.
+            self.hit_keys.add(event.key)
+            if len(self.hit_keys) < len(self.notes[self.index][1]):
+                return
             play_go_sound(self.assets)  # 정확한 노트 입력에만 전구 파열음을 재생한다.
             self.hits += 1
             self.success_until = now + self.SUCCESS_SECONDS
