@@ -9,6 +9,7 @@ from codes.animation import Animation, draw_frame
 from codes.building_battle import BuildingBattle
 from codes.clap_sound import play_go_sound
 from codes.enemy import Enemy
+from codes.explosion_battle import ExplosionBattle
 from codes.rhythm import Rhythm
 from codes.rhythm_countdown import RhythmCountdown, draw_countdown_text
 from codes.gameover import GameOverRules
@@ -26,6 +27,7 @@ class BattleMode:
         self.assets = assets
         self.held = set()
         self.countdown = None
+        self.explosion = None
         self.pending_session = None
         self.machine = Machine(model=self,
                                states=['idle', 'attack', 'parry', 'dodge_up',
@@ -52,11 +54,16 @@ class BattleMode:
         self.rhythm = Rhythm(self.countdown.end) if self.countdown is not None else None
         self.building = (BuildingBattle(self.now)
                          if isinstance(active, set) and 'battle_building' in active else None)
+        # 폭발 제약은 기존 전투 타이머의 최대 시간을 입력 제한으로 사용한다.
+        self.explosion = (ExplosionBattle(self.now, self.rules.max_idle_time)
+                          if isinstance(active, set) and 'battle_explosion' in active else None)
         # 리듬은 원본 전체 박자 수를 목표로 삼고 일반 전투 진입 시 10회로 복구한다.
         self.CLEAR_ATTACKS = (sum(map(len, self.rhythm.patterns)) if self.rhythm
                               else type(self).CLEAR_ATTACKS)
         if self.building is not None:
             self.CLEAR_ATTACKS = self.building.floors * self.building.HITS_PER_FLOOR
+        if self.explosion is not None:
+            self.CLEAR_ATTACKS = self.explosion.TARGET
         self.successes = 0
         self.next_attack_direction = 'left'
         self.failure_started = None
