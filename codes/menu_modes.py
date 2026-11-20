@@ -101,8 +101,8 @@ class AnimatedSelectionMenu(SelectionMenu):
         first = self.index // 10 * 10
         end = min(count, first + 10)
         for index in range(first, end):
-            self.draw_option(index, 530 - (index - first) * 53,
-                             label_for(index), end - 1 - index, left=True)
+            draw_panel_choice(self.font, self.menu_image, 530 - (index - first) * 53,
+                              label_for(index), self.progress[index], end - 1 - index, left=True)
 
 
 class StartMenu(AnimatedSelectionMenu):
@@ -127,7 +127,7 @@ class StartMenu(AnimatedSelectionMenu):
             self.image.draw(256, 465, self.image.w * scale, self.image.h * scale)
         # 네 항목을 오른쪽 아래에 쌓는다.
         for index, (label, _) in enumerate(self.OPTIONS):
-            self.draw_option(index, 256 - index * 63, label, 3 - index)
+            draw_panel_choice(self.font, self.menu_image, 256 - index * 63, label, self.progress[index], 3 - index)
 
 
 class GameOverMenu(AnimatedSelectionMenu):
@@ -150,7 +150,7 @@ class GameOverMenu(AnimatedSelectionMenu):
 
     def draw(self):
         for index, label in enumerate(self.OPTIONS):
-            self.draw_option(index, 130 - index * 63, label, 1 - index)
+            draw_panel_choice(self.font, self.menu_image, 130 - index * 63, label, self.progress[index], 1 - index)
 
 
 class ConstraintMenu(AnimatedSelectionMenu):
