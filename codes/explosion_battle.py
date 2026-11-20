@@ -41,23 +41,23 @@ class ExplosionBattle:
             if 0 <= progress < 1:
                 self.draw_image(assets, 'explode', 350 + 380 * progress, 1 - progress)
 
-    def draw_image(self, assets, name, x, opacity):
+    def draw_image(self, assets, name, x, opacity, size=150):
         image = assets.explosion_images.get(name)
         if image is not None:
-            self.draw_sprite(image, x, opacity)
+            self.draw_sprite(image, x, opacity, size)
             return
         # 원본이 없는 체크아웃에서도 기존 효과 시트로 제약을 실행한다.
         sheet = assets.effect_sheet
         frame = {'explode': (0, 2), 'exploded': (0, 0), 'notexploded': (0, 1)}[name]
         sheet.opacify(opacity)
         try:
-            draw_frame(sheet, 2, 4, frame, x, 360, 150, 150)
+            draw_frame(sheet, 2, 4, frame, x, 360, size, size)
         finally:
             sheet.opacify(1.0)
 
-    def draw_sprite(self, image, x, opacity):
+    def draw_sprite(self, image, x, opacity, size):
         # 원본 비율을 유지하고 다음 프레임에 쓸 불투명도를 복원한다.
-        scale = 150 / max(image.w, image.h)
+        scale = size / max(image.w, image.h)
         image.opacify(opacity)
         try:
             image.draw(x, 360, image.w * scale, image.h * scale)
