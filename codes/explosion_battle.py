@@ -16,3 +16,13 @@ class ExplosionBattle:
             return False
         self.hits.append(now)
         return True
+
+    def resolve(self, now):
+        # 결과 시각을 한 번만 기록해 피해와 효과음의 중복을 막는다.
+        if self.result_at is None and (len(self.hits) == self.TARGET or now >= self.deadline):
+            self.result_at = now
+            return True
+        return False
+
+    def showing_result(self, now):
+        return self.result_at is not None and now < self.result_at + self.EFFECT_SECONDS
