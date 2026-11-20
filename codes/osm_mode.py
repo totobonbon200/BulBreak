@@ -16,6 +16,7 @@ class OsmMode(MenuMode):
     RADIUS = 180
     HIT_RADIUS = 34  # 기존 67픽셀의 절반을 정수 픽셀로 반올림한다.
     SUCCESS_SECONDS = .2 / SPEED
+    WINDOW = Rhythm.WINDOW / SPEED  # 빨라진 이웃 노트의 판정 범위가 겹치지 않게 한다.
     # 입력과 화살표는 노트가 출발한 쪽을 가리킨다.
     DIRECTIONS = {SDLK_UP: (0, 1), SDLK_DOWN: (0, -1),
                   SDLK_LEFT: (-1, 0), SDLK_RIGHT: (1, 0)}
@@ -53,7 +54,7 @@ class OsmMode(MenuMode):
 
     def update(self, now):
         self.now = now
-        while self.index < len(self.PATTERN) and now > self.arrival + Rhythm.WINDOW:
+        while self.index < len(self.PATTERN) and now > self.arrival + self.WINDOW + 1e-9:
             self.feedback = '놓침'
             self.next_note()
 
@@ -76,7 +77,7 @@ class OsmMode(MenuMode):
         self.update(now)
         if self.index == len(self.PATTERN):
             return
-        on_time = Rhythm.is_on_time(now, self.arrival)
+        on_time = abs(now - self.arrival) <= self.WINDOW + 1e-9
         if event.key == self.PATTERN[self.index] and on_time:
             play_go_sound(self.assets)  # 정확한 노트 입력에만 전구 파열음을 재생한다.
             self.hits += 1
