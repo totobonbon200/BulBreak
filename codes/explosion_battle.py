@@ -8,3 +8,11 @@ class ExplosionBattle:
 
     def __init__(self, now, duration):
         self.deadline, self.hits = now + duration, []
+        self.result_at = None
+
+    def press(self, now):
+        # 제한 시각 이후에는 마지막 타격도 받지 않는다.
+        if now >= self.deadline or len(self.hits) >= self.TARGET:
+            return False
+        self.hits.append(now)
+        return True
