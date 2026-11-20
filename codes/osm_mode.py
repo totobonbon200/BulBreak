@@ -68,7 +68,9 @@ class OsmMode(MenuMode):
         if self.index == len(self.PATTERN):
             # 마지막 박의 음악이 끝난 다음에 목록으로 돌아간다.
             if event.key == SDLK_RIGHT and now >= self.started + (self.TICKS[-1] + 1) * self.TICK:
-                self.framework.change_mode('instrument_mode')
+                # 이스터에그와 디버그 연습은 각각 진입한 메뉴로 돌아간다.
+                target = 'start_mode' if self.framework.previous_mode == 'start_mode' else 'instrument_mode'
+                self.framework.change_mode(target)
             return
         self.update(now)
         if self.index == len(self.PATTERN):

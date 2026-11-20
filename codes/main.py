@@ -71,7 +71,7 @@ def main():
     modes = create_menus(assets.font, assets.main_image, assets.menu_image,
                          start_font=assets.notice_font)
     modes['maze_mode'] = MazeMode(assets)
-    modes['osm_mode'] = OsmMode(assets)  # 디버그 목록에서만 들어가는 연습 화면이다.
+    modes['osm_mode'] = OsmMode(assets)  # 디버그와 시작 화면 이스터에그가 공유한다.
     modes['battle_mode'] = BattleMode(assets)
     modes['tutorial_mode'] = TutorialMode(assets, Path(__file__).resolve().parents[1] / '.tutorial-complete')
     framework = GameFramework(modes, cat_effect=assets.cat_effect)
