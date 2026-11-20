@@ -83,6 +83,8 @@ class BattleMode:
 
     @property
     def is_game_over(self):
+        if self.explosion is not None and self.explosion.showing_result(self.now):
+            return False  # 마지막 체력을 잃어도 폭발 결과를 먼저 표시한다.
         return self.rules.is_over
 
     def make_player_animation(self, state, direction):
@@ -260,6 +262,8 @@ class BattleMode:
     def finish_if_cleared(self):
         # 일반 공격과 건물 타격이 같은 완료 흐름을 사용한다.
         ready = self.rhythm.finished if self.rhythm is not None else self.successes >= self.CLEAR_ATTACKS
+        if self.explosion is not None:
+            ready = self.explosion.result_at is not None and not self.explosion.showing_result(self.now)
         if ready and not self.is_game_over:
             self.cleared = True
             # 제약 한 판의 전투를 마치면 선택 화면으로 돌아간다.
