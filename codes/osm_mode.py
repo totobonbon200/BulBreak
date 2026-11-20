@@ -27,10 +27,12 @@ class OsmMode(MenuMode):
                SDLK_RIGHT, SDLK_LEFT, SDLK_DOWN, SDLK_RIGHT, SDLK_UP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT)
     TICKS = (2, 6, 10, 12, 14, 18, 22, 24, 26, 28, 29, 30,
              32, 34, 35, 36, 38, 40, 41, 42, 44, 45, 46, 47)
+    DURATION = (TICKS[-1] + 1) * TICK
 
-    def __init__(self, assets):
+    def __init__(self, assets, *, embedded=False):
         super().__init__(assets.font, '[미로] OSM', (), {})
         self.assets = assets
+        self.embedded = embedded  # 일반 미로 진행이 결과 이후의 전환을 맡는다.
 
     def enter(self, first_visit):
         super().enter(first_visit)
@@ -69,7 +71,7 @@ class OsmMode(MenuMode):
         now = self.framework.clock()
         if self.index == len(self.PATTERN):
             # 마지막 박의 음악이 끝난 다음에 목록으로 돌아간다.
-            if event.key == SDLK_RIGHT and now >= self.started + (self.TICKS[-1] + 1) * self.TICK:
+            if not self.embedded and event.key == SDLK_RIGHT and now >= self.started + self.DURATION:
                 # 이스터에그와 디버그 연습은 각각 진입한 메뉴로 돌아간다.
                 target = 'start_mode' if self.framework.previous_mode == 'start_mode' else 'instrument_mode'
                 self.framework.change_mode(target)
@@ -104,7 +106,7 @@ class OsmMode(MenuMode):
         info_text(self.font, 530, 360, '화살표가 원에 닿을 때 방향키')
         if self.index == len(self.PATTERN):
             result = '클리어' if self.hits * 4 >= len(self.PATTERN) * 3 else '종료'
-            info_text(self.font, 530, 320, f'{result} · 오른쪽으로 복귀')
+            info_text(self.font, 530, 320, result if self.embedded else f'{result} · 오른쪽으로 복귀')
         else:
             info_text(self.font, 530, 320, self.feedback)
             # 먼저 도착하는 노트의 뒤에 다음 노트도 미리 보여 준다.
