@@ -11,7 +11,7 @@ from codes.maze_gamemode import MazeMode
 from codes.battle import BattleMode
 from codes.cat_constraint import CatEffect
 from codes.cat_video import LoopingVideo
-from codes.clap_sound import load_clap, load_explosion, load_glass_break
+from codes.clap_sound import load_clap, load_explosion, load_glass_break, load_page_turn
 from codes.game_framework import GameFramework
 from codes.menu_modes import create_menus
 from codes.osm_mode import OsmMode
@@ -30,6 +30,7 @@ class Assets:
             self.go_sound.set_volume(round(clap_volume * .85))
         root = Path(__file__).resolve().parents[1]
         self.explosion_sound = load_explosion()
+        self.page_turn_sound = load_page_turn()  # 폭발 제약의 타격음은 한 번만 로드한다.
         # 사용자 제공 PNG가 있는 경우에만 읽고, 없는 경우 효과 시트를 사용한다.
         self.explosion_images = {}
         for name in ('explode', 'exploded', 'notexploded'):

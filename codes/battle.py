@@ -150,6 +150,8 @@ class BattleMode:
             # 공통 키 반복 필터를 통과한 오른쪽 입력만 타격으로 센다.
             self.now = get_time()
             if event.key == SDLK_RIGHT and self.explosion.press(self.now):
+                if self.assets.page_turn_sound is not None:
+                    self.assets.page_turn_sound.play()
                 self.successes += 1
                 self.display_action('attack', 'right')
                 self.update(self.now)
