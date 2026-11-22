@@ -9,6 +9,7 @@ from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.menu_modes import GameOverMenu
 from codes.scene_rotation import SceneRotation
+from pico2d import SDLK_SPACE
 from pico2d import SDL_KEYDOWN, SDL_KEYUP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_UP, get_time
 
 
@@ -129,6 +130,14 @@ class GameFramework:
             self.note_game_over(now)
             if now >= self.game_over_since + .5:
                 self.game_over_menu.handle_event(event)
+            return
+        if self.state in self.TIMED_MODES and event.type == SDL_KEYUP and event.key == SDLK_SPACE:
+            # 키를 뗄 때 한 번만 전환하고, 현재 판의 공용 체력을 회복한다.
+            mode = self.modes[self.state]
+            rules = mode.player.rules if self.state == 'maze_mode' else mode.rules
+            rules.invincible = not rules.invincible
+            if rules.invincible:
+                rules.health = 3
             return
         # 리버스 플레이에서는 누름과 뗌에 같은 반대 방향을 전달한다.
         if (self.state in self.TIMED_MODES and 'reverse' in self.notice.active
