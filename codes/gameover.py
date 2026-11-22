@@ -8,6 +8,7 @@ class GameOverRules:
     MAX_IDLE_TIME = 3.0
     ACTION_BONUS = 1.0
     MAZE_LIMIT = 3.0
+    invincible = False
 
     def __init__(self, now=0.0, rule=None, mode="battle"):
         self.mode = mode
@@ -19,6 +20,15 @@ class GameOverRules:
         self.last_update = now
         self.health = 3
         self.maze_elapsed = 0.0
+
+    # 무적 상태에서는 어떤 피해가 들어와도 체력을 3으로 유지한다.
+    @property
+    def health(self):
+        return self._health
+
+    @health.setter
+    def health(self, value):
+        self._health = 3 if self.invincible else value
 
     @property
     def is_over(self):
