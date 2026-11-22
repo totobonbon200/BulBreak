@@ -19,6 +19,7 @@ class BuildingBattle:
         self.hits = 0
         self.bottom, self.fall_speed = 540, 0
         self.feet, self.jump_speed = self.FLOOR, 0
+        self.launched_in_jump = False
         self.player_gravity = self.GRAVITY
         self.follow_until = None
         self.impact_at = None
@@ -75,9 +76,15 @@ class BuildingBattle:
     def jump(self):
         # 건물이 가까우면 건물을 띄우고, 떨어져 있으면 바닥에서만 점프한다.
         if self.gap <= self.LAUNCH_GAP:
+            # 지상에서는 제한 없이, 공중에서는 이번 점프에 한 번만 띄운다.
+            airborne = self.feet > self.FLOOR
+            if airborne and self.launched_in_jump:
+                return False
+            self.launched_in_jump = airborne
             self.fall_speed = 475
             return True
         if self.feet == self.FLOOR:
+            self.launched_in_jump = False
             self.jump_speed = 520  # 자유 점프의 꼭짓점은 건물의 상승 높이보다 높다.
             self.player_gravity = self.GRAVITY
             return True
