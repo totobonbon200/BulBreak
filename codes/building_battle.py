@@ -125,6 +125,11 @@ class BuildingBattle:
         if self.floors:
             remaining = self.HITS_PER_FLOOR - self.hits
             info_text(assets.font, 95, self.bottom + 21, f'맨 아래층 내구도 {remaining}')
+            # 건물 밑면과 주인공 머리 높이를 다른 색과 길이로 표시한다.
+            x, half_width = self.CENTER_X, self.WIDTH // 2
+            head = self.feet + self.PLAYER_SIZE
+            draw_line(x - half_width, self.bottom, x + half_width, self.bottom, 255, 200, 80)
+            draw_line(x - 60, head, x + 60, head, 95, 225, 255)
         self.draw_impact()
 
     def draw_impact(self):
