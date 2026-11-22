@@ -1,6 +1,5 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 """건물부수기의 낙하, 충돌과 층별 타격 상태를 관리한다."""
-from random import randint
 from pico2d import draw_line
 from codes.hud import info_text
 
@@ -8,14 +7,14 @@ class BuildingBattle:
     CENTER_X, WIDTH = 350, 190
     FLOOR, PLAYER_SIZE, FLOOR_HEIGHT = 130, 100, 42
     CRUSH_BOTTOM = FLOOR + PLAYER_SIZE - 20  # 지상 피격 범위 안으로 20픽셀 들어오면 피해를 준다.
-    GRAVITY, HITS_PER_FLOOR = 1000, 10
+    GRAVITY, HITS_PER_FLOOR = 1000, 8  # 각 층은 8번 타격하면 부서진다.
     BUILDING_RATE = .5
     LAUNCH_GAP = 10  # 건물을 띄울 수 있는 최대 간격이다.
     CONTACT_SECONDS = .45  # 공중에서 밑면을 따라가는 시간이다.
     DETACH_RATE = 2.2
 
     def __init__(self, now):
-        self.floors = randint(3, 5)
+        self.floors = 3  # 전투마다 최대 층수인 3층으로 시작한다.
         self.hits = 0
         self.bottom, self.fall_speed = 540, 0
         self.feet, self.jump_speed = self.FLOOR, 0
