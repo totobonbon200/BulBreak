@@ -37,3 +37,12 @@ class RestAnimation:
             draw_frame(assets.character_sheet, 4, 4, frame, 300, 236, 232, 232)
         else:
             character.draw(300, 236, 232, 232)
+        self.punches = [(start, x) for start, x in self.punches
+                        if now < start + self.PUNCH_SECONDS]
+        for start, offset in self.punches:
+            # 각 펀치는 자기 시작 시각을 써서 동시에 진행할 수 있다.
+            progress = (now - start) / self.PUNCH_SECONDS
+            x, y = 300 + offset, 458 - 159 * progress ** 2
+            punch = images.get('punch')
+            if punch is None:
+                draw_frame(assets.effect_attack_sheet, 1, 4, (0, 3), x, y, 108, 144)
