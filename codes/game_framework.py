@@ -127,6 +127,16 @@ class GameFramework:
 
     def _damage_rest(self, now):
         rules = self._current_rules()
+        rules.health -= 1
+        rules.last_update = now
+        if self.state == 'maze_mode':
+            self.modes[self.state].player.update(now)
+        self.note_game_over(now)
+
+    def _draw_rest(self, now):
+        mode = self.modes[self.state]
+        draw_hud(mode.assets, self._current_rules(), now, getattr(mode, 'completed', 0), timer_paused=True)
+        info_text(mode.assets.notice_font, 260, 350, '휴식')
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
