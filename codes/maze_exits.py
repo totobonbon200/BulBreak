@@ -45,3 +45,13 @@ class DemandingExit:
             self.direction = choice(tuple(self.ARROWS))
             return 'moved'
         return result
+
+    def handle_direction(self, mode, direction):
+        # 연출 동안 이동을 막고 끝나면 같은 방향을 다시 요구한다.
+        if self.attacking(mode.now):
+            return
+        if direction == self.direction:
+            play_go_sound(mode.assets)
+            mode.complete_maze()
+            return
+        self.attack = Animation(((0, 1), (0, 2), (0, 3)) * 2, mode.now, .12)
