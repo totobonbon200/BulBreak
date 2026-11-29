@@ -68,7 +68,7 @@ class ConstraintNotice:
                 'maze_shy_exit': '가까이 가면 출구가 다른 통로로 한 번 이동',
                 'maze_demanding_exit': '출구에서 표시된 방향키를 입력',
                 'maze_tetris': '제한시간의 절반 동안 블록 네 개 배치',
-                'rest': '키를 누르지 마세요 · 누를 때마다 체력 1 감소',
+                'rest': '키를 누르지 마세요 · 첫 입력에만 체력 1 감소',
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
                 'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
@@ -99,7 +99,7 @@ class ConstraintNotice:
         hints = {'maze_shy_exit': '가까이 가면 출구가 한 번 이동',
                  'maze_demanding_exit': '출구가 요구하는 방향키를 입력',
                  'maze_tetris': '제한시간 절반 동안 블록 네 개 배치',
-                 'rest': '키를 누르면 체력 1 감소'}
+                 'rest': '첫 입력에만 체력 1 감소'}
         info_text(assets.font, 205, 248, hints[self.selected])
 
     def draw_result(self, assets, now):
