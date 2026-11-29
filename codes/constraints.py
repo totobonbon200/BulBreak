@@ -2,6 +2,7 @@
 """무작위 단일 제약과 전환 안내를 관리한다."""
 from codes.animation import draw_frame
 from codes.hud import panel, info_text
+from pico2d import draw_rectangle
 from codes.maze_bomber import BomberRound
 from ctypes import byref, c_int
 from math import radians
@@ -20,10 +21,11 @@ def draw_notice_title(font, title):
 class ConstraintNotice:
     DURATION = 1.0
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
-                             'scene_rotation', 'reverse', 'maze_osm'),
+                             'scene_rotation', 'reverse', 'maze_osm', 'maze_shy_exit',
+                             'maze_demanding_exit', 'maze_tetris', 'rest'),
                'battle_mode': ('battle_placeholder', 'battle_rhythm', CAT_CONSTRAINT,
                                'battle_building', 'battle_hidden_enemy', 'scene_rotation',
-                               'battle_explosion', 'reverse')}
+                               'battle_explosion', 'reverse', 'rest')}
 
     def __init__(self):
         # 첫 전투를 마친 뒤부터 안내하며 새 게임에서는 초기화한다.
@@ -63,6 +65,10 @@ class ConstraintNotice:
                 'maze_darkness': '주인공 주변만 보이는 미로',
                 'maze_bomber': f'{BomberRound.FUSE_SECONDS:g}초 뒤 십자 폭탄 {BomberRound.BOMB_COUNT}개의 범위를 피하세요',
                 'maze_osm': '박자에 맞춰 방향키 · 24노트 중 18개 성공 시 클리어',
+                'maze_shy_exit': '가까이 가면 출구가 다른 통로로 한 번 이동',
+                'maze_demanding_exit': '출구에서 표시된 방향키를 입력',
+                'maze_tetris': '제한시간의 절반 동안 블록 네 개 배치',
+                'rest': '키를 누르지 마세요 · 누를 때마다 체력 1 감소',
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
                 'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
