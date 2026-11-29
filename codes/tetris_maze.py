@@ -36,3 +36,13 @@ class TetrisMaze(Maze):
         row, col = position
         if mirror:
             col = self.size - 1 - col
+        for _ in range(turns):
+            row, col = col, self.size - 1 - row
+        return row, col
+
+    def update(self, now):
+        # 각 블록이 제자리에 닿는 순간 해당 칸들을 통로로 바꾼다.
+        while (self.placed < len(self.blocks)
+               and now >= self.started + (self.placed + 1) * self.interval):
+            for cell in self.blocks[self.placed]:
+                self.walls.pop(cell, None)
