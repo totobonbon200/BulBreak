@@ -140,8 +140,8 @@ class GameFramework:
         mode = self.modes[self.state]
         draw_hud(mode.assets, self._current_rules(), now, getattr(mode, 'completed', 0), timer_paused=True)
         self.rest_animation.draw(mode.assets, now)
-        info_text(mode.assets.font, 214, 300, '키를 누르면 체력이 줄어듭니다')
-        info_text(mode.assets.font, 256, 259, f'{max(0, self.rest_until - now):.1f}초 남음')
+        info_text(mode.assets.notice_font, 276, 93, '휴식')
+        info_text(mode.assets.font, 256, 62, f'{max(0, self.rest_until - now):.1f}초 남음')
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
@@ -179,7 +179,9 @@ class GameFramework:
             if now >= self.rest_until:
                 self.update(now)
             elif event.type == SDL_KEYDOWN and not getattr(event, 'repeat', False):
-                self._damage_rest(now)
+                if self.rest_animation.broken_at is None or event.key in self.REVERSED_KEYS:
+                    if self.rest_animation.hit(now):
+                        self._damage_rest(now)
             return
         if self.state in self.TIMED_MODES and event.type == SDL_KEYUP and event.key == SDLK_SPACE:
             # 키를 뗄 때 한 번만 전환하고, 현재 판의 공용 체력을 회복한다.
