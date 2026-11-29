@@ -17,3 +17,11 @@ class ShyExit:
         if self.relocated or distance > 1:
             return result
         reachable = {position}
+        frontier = [position]
+        for row, col in frontier:
+            for cell in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if (all(0 <= value < maze.size for value in cell)
+                        and cell not in maze.walls and cell not in reachable):
+                    reachable.add(cell)
+                    frontier.append(cell)
+        candidates = reachable - {position, maze.entrance, maze.exit}
