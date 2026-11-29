@@ -5,8 +5,11 @@ from pico2d import *
 from codes.maze import Maze
 from codes.maze_bomber import BomberRound, choose_spawn
 from codes.maze_darkness import draw_darkness, draw_exit_hint
+from codes.maze_exits import DemandingExit, ShyExit
+from codes.tetris_maze import TetrisMaze
 from codes.clap_sound import play_go_sound
 from codes.cross_maze import CrossMaze
+from codes.gameover import GameOverRules
 from codes.hud import draw_hud
 from codes.osm_mode import OsmMode
 from codes.character import Character
@@ -28,7 +31,7 @@ class MazeMode:
         notice = getattr(getattr(self, 'framework', None), 'notice', None)
         self.cross_enabled = notice is not None and isinstance(notice.active, set) and 'maze_cross' in notice.active
         self.darkness = notice is not None and isinstance(notice.active, set) and 'maze_darkness' in notice.active
-        self.maze = CrossMaze() if self.cross_enabled else Maze(self.size)
+        self.maze = self.build_maze(now)
         self.player = Character(self.maze.entrance, now)
         self.player.rules.enter_maze(now, idle_limit=self.maze_idle_limit)
         self.now = now
@@ -41,6 +44,11 @@ class MazeMode:
     @property
     def maze_idle_limit(self):
         return 4.0 if self.darkness else None  # 기본값은 기존 미로 규칙을 사용한다.
+
+    def build_maze(self, now, entrance=(0, 0)):
+        # 새 미로가 시작될 때 출구 제약과 블록 배치를 초기화한다.
+        active = getattr(getattr(getattr(self, 'framework', None), 'notice', None), 'active', None)
+        active = active if isinstance(active, set) else set()
 
     def start_bomber_round(self):
         # 현재 주인공 위치를 기준으로 새 폭탄과 판정 시간을 정한다.
