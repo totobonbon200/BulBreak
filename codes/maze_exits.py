@@ -64,3 +64,11 @@ class DemandingExit:
             return
         assets, now, maze = mode.assets, mode.now, mode.maze
         x, y = maze.center(maze.exit)
+        if self.attacking(now):
+            frame = self.attack.frame(now)
+            size = maze.cell_size
+            draw_frame(assets.character_sheet, 4, 4, (0, 2 + frame[1] % 2),
+                       x - size * .18, y, size, size)
+            draw_frame(assets.enemy_sheet, 4, 4, frame, x + size * .24, y, size, size)
+        else:
+            info_text(assets.font, x - 8, y + maze.cell_size * .37, self.ARROWS[self.direction])
