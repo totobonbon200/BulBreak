@@ -107,6 +107,16 @@ class GameFramework:
         mode = self.modes[self.state]
         return mode.player.rules if self.state == 'maze_mode' else mode.rules
 
+    def _start_rest(self):
+        # 휴식은 해당 미로 또는 전투를 제한시간 동안 대체한다.
+        active = self.state in self.TIMED_MODES and 'rest' in self.notice.active
+        self.rest_until = self.clock() + self._current_rules().max_idle_time if active else None
+
+    def _update_rest(self, now):
+        mode = self.modes[self.state]
+        mode.now = now
+        if now < self.rest_until:
+            return
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
