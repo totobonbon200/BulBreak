@@ -35,3 +35,13 @@ class ShyExit:
 
 class DemandingExit:
     ARROWS = {(-1, 0): '↑', (1, 0): '↓', (0, -1): '←', (0, 1): '→'}
+
+    def __init__(self):
+        self.direction = None
+        self.attack = None
+
+    def after_step(self, result):
+        if result == 'exit':
+            self.direction = choice(tuple(self.ARROWS))
+            return 'moved'
+        return result
