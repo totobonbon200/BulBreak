@@ -26,3 +26,13 @@ class TetrisMaze(Maze):
         self.started = now
         self.interval = idle_limit / (2 * len(self.blocks))
         self.sides = [choice(self.DIRECTIONS) for _ in self.blocks]
+        self.placed = 0
+        self.locked = {cell for block in self.blocks for cell in block}
+        self.walls = {(r, c): 2 for r in range(self.size) for c in range(self.size)}
+        # 첫 블록이 들어오는 동안 주인공이 서 있는 입구만 열어 둔다.
+        del self.walls[self.entrance]
+
+    def rotate(self, position, turns, mirror):
+        row, col = position
+        if mirror:
+            col = self.size - 1 - col
