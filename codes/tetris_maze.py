@@ -66,3 +66,11 @@ class TetrisMaze(Maze):
         progress = min(1, max(0, (now - self.started) / self.interval - self.placed))
         dx, dy = self.sides[self.placed]
         offset = (1 - progress) * self.DISPLAY_SIZE
+        half = self.cell_size / 2
+        for cell in self.blocks[self.placed]:
+            x, y = self.center(cell)
+            x, y = x + dx * offset, y + dy * offset
+            left, right = max(100, x - half), min(500, x + half)
+            bottom, top = max(100, y - half), min(500, y + half)
+            if left < right and bottom < top:
+                draw_rectangle(left, bottom, right, top, 255, 215, 65)
