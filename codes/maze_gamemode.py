@@ -111,6 +111,8 @@ class MazeMode:
                 self.player.position, directions[event.key])
             if self.shy_exit is not None:
                 result = self.shy_exit.after_step(self.maze, self.player.position, result)
+            if self.demanding_exit is not None:
+                result = self.demanding_exit.after_step(result)
             if self.bomber is not None and result == 'exit':
                 result = 'moved'  # 봄버맨의 출구 성공은 폭탄 판정으로만 결정한다.
             self.player.react(self.now, result, directions[event.key])
@@ -148,7 +150,7 @@ class MazeMode:
         # 일반 진행에서는 직전 출구에서 다음 미로를 시작한다.
         self.now = get_time()
         self.cross_count = 0
-        self.maze = CrossMaze() if self.cross_enabled else Maze(self.size, self.maze.exit)
+        self.maze = self.build_maze(self.now, self.maze.exit)
         self.player.enter_maze(self.maze.entrance, self.now, idle_limit=self.maze_idle_limit)
         if self.bomber is not None:
             self.start_bomber_round()
@@ -165,8 +167,9 @@ class MazeMode:
                 self.osm = None
                 self.complete_maze()
             return
-        if self.bomber is not None:
-            self.player.rules.last_update = now  # 폭탄 제약이 무행동 피해를 대신한다.
+        if isinstance(self.maze, TetrisMaze):
+            was_building = bool(self.maze.locked)
+            self.maze.update(now)
         self.player.update(now)
         if self.bomber is not None and self.player.is_playing and now >= self.bomber.deadline:
             self.resolve_bomber(now)
