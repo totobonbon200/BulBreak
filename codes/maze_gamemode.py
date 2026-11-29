@@ -202,11 +202,14 @@ class MazeMode:
             self.bomber.draw(self.maze, self.assets, self.now)
         if self.demanding_exit is None or not self.demanding_exit.attacking(self.now):
             self.player.draw(self.assets.character_sheet, self.maze, self.now)
+        if self.demanding_exit is not None:
+            self.demanding_exit.draw(self)
         if self.darkness:
             draw_darkness(*self.maze.center(self.player.position), self.maze.cell_size * 1.5)
             draw_exit_hint(sheet, self.maze, self.player.position)
         framework = getattr(self, 'framework', None)
         paused = (self.bomber is not None or self.is_game_over
+                  or (self.demanding_exit is not None and self.demanding_exit.attacking(self.now))
                   or getattr(framework, 'timer_paused', False) is True)
         draw_hud(self.assets, self.player.rules, self.now, self.completed, timer_paused=paused)
         if not self.player.is_playing:
