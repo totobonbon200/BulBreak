@@ -90,6 +90,16 @@ class ConstraintNotice:
         if self.selected == 'maze_tetris':
             for x, y in ((147, 231), (161, 231), (175, 231), (161, 245)):
                 draw_rectangle(x, y, x + 12, y + 12, 255, 215, 65, filled=True)
+        elif self.selected == 'rest':
+            draw_frame(assets.character_sheet, 4, 4, (3, 0), 166, 248, 55, 55)
+        elif self.selected in ('maze_shy_exit', 'maze_demanding_exit'):
+            draw_frame(assets.maze_sheet, 2, 4, (0, 0), 166, 248, 44, 44)
+        else:
+            return
+        hints = {'maze_shy_exit': '가까이 가면 출구가 한 번 이동',
+                 'maze_demanding_exit': '출구가 요구하는 방향키를 입력',
+                 'maze_tetris': '제한시간 절반 동안 블록 네 개 배치',
+                 'rest': '키를 누르면 체력 1 감소'}
 
     def draw_result(self, assets, now):
         if self.start_health is not None:
