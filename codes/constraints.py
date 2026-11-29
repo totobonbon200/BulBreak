@@ -100,6 +100,7 @@ class ConstraintNotice:
                  'maze_demanding_exit': '출구가 요구하는 방향키를 입력',
                  'maze_tetris': '제한시간 절반 동안 블록 네 개 배치',
                  'rest': '키를 누르면 체력 1 감소'}
+        info_text(assets.font, 205, 248, hints[self.selected])
 
     def draw_result(self, assets, now):
         if self.start_health is not None:
@@ -115,6 +116,10 @@ class ConstraintNotice:
                 'maze_darkness': '[미로] 어두ComCom',
                 'maze_bomber': '[미로] 봄버맨',
                 'maze_osm': '[미로] OSM',
+                'maze_shy_exit': '[미로] 부끄러운 출구',
+                'maze_demanding_exit': '[미로] 금쪽이 출구',
+                'maze_tetris': '[미로] 테트리스',
+                'rest': '[미로/전투] 휴식',
                 'battle_building': '[전투] 건물부수기',
                 'battle_explosion': '[전투] 터질듯한 과제???',
                 'battle_hidden_enemy': '[전투] 내맘인데?',
