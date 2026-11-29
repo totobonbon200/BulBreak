@@ -55,3 +55,12 @@ class DemandingExit:
             mode.complete_maze()
             return
         self.attack = Animation(((0, 1), (0, 2), (0, 3)) * 2, mode.now, .12)
+
+    def attacking(self, now):
+        return self.attack is not None and not self.attack.finished(now)
+
+    def draw(self, mode):
+        if self.direction is None:
+            return
+        assets, now, maze = mode.assets, mode.now, mode.maze
+        x, y = maze.center(maze.exit)
