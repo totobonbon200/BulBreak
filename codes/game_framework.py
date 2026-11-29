@@ -7,6 +7,7 @@
 from copy import copy
 from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
+from codes.hud import draw_hud, info_text
 from codes.menu_modes import GameOverMenu
 from codes.scene_rotation import SceneRotation
 from pico2d import SDLK_SPACE
@@ -86,6 +87,7 @@ class GameFramework:
     def _enter(self):
         self.game_over_menu.enter(False)
         self.game_over_since = None
+        self.rest_until = None
         self._start_rotation()
         if self.state == 'quit_mode':
             self.running = False
@@ -93,13 +95,18 @@ class GameFramework:
         mode = self.modes[self.state]
         first_visit = self.state not in self.visited
         mode.enter(first_visit)
+        self._start_rest()
         if self.state in self.TIMED_MODES and self.notice.enabled and self.notice.active:
             self.notice.start_health = self._constraint_health()
         self.visited.add(self.state)
 
     def _constraint_health(self):
+        return self._current_rules().health
+
+    def _current_rules(self):
         mode = self.modes[self.state]
-        return (mode.player.rules if self.state == 'maze_mode' else mode.rules).health
+        return mode.player.rules if self.state == 'maze_mode' else mode.rules
+
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
