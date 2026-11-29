@@ -27,3 +27,13 @@ class RestAnimation:
         if self.broken_at is not None and now < self.broken_at + .12:
             return True  # 종료 직전의 첫 피격도 그림이 바뀐 뒤 전환한다.
         return bool(self.punches) and now < self.punches[-1][0] + self.PUNCH_SECONDS
+
+    def draw(self, assets, now):
+        images = getattr(assets, 'rest_images', {})
+        broken = self.broken_at is not None and now >= self.broken_at
+        character = images.get('character_broken' if broken else 'character_rest')
+        if character is None:
+            frame = (0, 3) if broken else (3, 0)
+            draw_frame(assets.character_sheet, 4, 4, frame, 300, 236, 232, 232)
+        else:
+            character.draw(300, 236, 232, 232)
