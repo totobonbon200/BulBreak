@@ -31,6 +31,12 @@ class Assets:
             clap_volume = self.clap_sound.get_volume() if self.clap_sound is not None else 128
             self.go_sound.set_volume(round(clap_volume * .85))
         root = Path(__file__).resolve().parents[1]
+        # 휴식 그림은 제공된 PNG가 있을 때 불러온다.
+        self.rest_images = {}
+        for name in ('character_rest', 'character_broken', 'punch'):
+            path = root / 'resources' / f'{name}.png'
+            if path.is_file():
+                self.rest_images[name] = load_image(str(path))
         self.explosion_sound = load_explosion()
         self.osm_music = load_osm_music(OsmMode.TICK, OsmMode.TICKS)
         self.osm_post = load_post(root / 'tests')  # 이스터에그용 사용자 파일을 선택적으로 읽는다.
