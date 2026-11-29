@@ -49,6 +49,11 @@ class MazeMode:
         # 새 미로가 시작될 때 출구 제약과 블록 배치를 초기화한다.
         active = getattr(getattr(getattr(self, 'framework', None), 'notice', None), 'active', None)
         active = active if isinstance(active, set) else set()
+        self.shy_exit = ShyExit() if 'maze_shy_exit' in active else None
+        self.demanding_exit = DemandingExit() if 'maze_demanding_exit' in active else None
+        if 'maze_tetris' in active:
+            return TetrisMaze(now, GameOverRules.MAZE_LIMIT)
+        return CrossMaze() if self.cross_enabled else Maze(self.size, entrance)
 
     def start_bomber_round(self):
         # 현재 주인공 위치를 기준으로 새 폭탄과 판정 시간을 정한다.
@@ -99,8 +104,13 @@ class MazeMode:
                 return
             if self.transitioned:
                 return
+            if self.demanding_exit is not None and self.demanding_exit.direction is not None:
+                self.demanding_exit.handle_direction(self, directions[event.key])
+                return
             self.player.position, result = self.maze.step(
                 self.player.position, directions[event.key])
+            if self.shy_exit is not None:
+                result = self.shy_exit.after_step(self.maze, self.player.position, result)
             if self.bomber is not None and result == 'exit':
                 result = 'moved'  # 봄버맨의 출구 성공은 폭탄 판정으로만 결정한다.
             self.player.react(self.now, result, directions[event.key])
