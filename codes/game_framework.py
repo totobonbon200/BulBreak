@@ -204,7 +204,10 @@ class GameFramework:
             self.note_game_over(now)
             self.game_over_menu.update(now)
             return  # 게임오버 중에는 메뉴의 선택 전환만 진행한다.
-        self.modes[self.state].update(now)
+        if self.rest_until is not None:
+            self._update_rest(now)
+        else:
+            self.modes[self.state].update(now)
         self.note_game_over(now)
 
     def _active_cat_effect(self, now):
@@ -223,7 +226,9 @@ class GameFramework:
         if cats is not None:
             cats.draw_background(now)
         draw_mode = self.modes[self.state].draw
-        if self.rotation is not None and self.notice.pending is None and not self.game_over_active:
+        if self.rest_until is not None:
+            self._draw_rest(now)
+        elif self.rotation is not None and self.notice.pending is None and not self.game_over_active:
             self.rotation.draw(now, draw_mode)
         else:
             draw_mode()
