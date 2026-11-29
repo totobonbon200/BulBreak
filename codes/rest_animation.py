@@ -6,7 +6,7 @@ from codes.animation import draw_frame
 
 
 class RestAnimation:
-    PUNCH_SECONDS = .36
+    PUNCH_SECONDS = .27  # 각 펀치가 내려찍기까지 걸리는 시간이다.
     OFFSETS = (0, -46, 46, -87, 87, -24, 24)
 
     def __init__(self):
