@@ -46,3 +46,13 @@ class TetrisMaze(Maze):
                and now >= self.started + (self.placed + 1) * self.interval):
             for cell in self.blocks[self.placed]:
                 self.walls.pop(cell, None)
+                self.locked.remove(cell)
+            self.placed += 1
+
+    def step(self, position, direction):
+        target = tuple(a + b for a, b in zip(position, direction))
+        if target in self.locked:
+            return position, 'blocked'
+        position, result = super().step(position, direction)
+        if result == 'exit' and self.locked:
+            return position, 'moved'
