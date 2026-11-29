@@ -117,6 +117,16 @@ class GameFramework:
         mode.now = now
         if now < self.rest_until:
             return
+        if self.state == 'maze_mode':
+            mode.complete_maze()
+            if self.modes[self.state] is mode and self.notice.pending is None:
+                self._start_rest()
+        else:
+            mode.successes = mode.CLEAR_ATTACKS
+            mode.finish_if_cleared()
+
+    def _damage_rest(self, now):
+        rules = self._current_rules()
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
