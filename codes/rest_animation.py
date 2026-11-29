@@ -1,5 +1,7 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 """휴식 캐릭터와 키 입력마다 생성되는 펀치를 그린다."""
+from math import pi
+
 from codes.animation import draw_frame
 
 
@@ -47,4 +49,4 @@ class RestAnimation:
             if punch is None:
                 draw_frame(assets.effect_attack_sheet, 1, 4, (0, 3), x, y, 108, 144)
             else:
-                punch.draw(x, y, 108, 144)
+                punch.composite_draw(pi, '', x, y, 108, 144)
