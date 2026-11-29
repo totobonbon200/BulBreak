@@ -17,3 +17,13 @@ class RestAnimation:
         first = self.broken_at is None
         if first:
             self.broken_at = now + self.PUNCH_SECONDS
+        offset = self.OFFSETS[self.count % len(self.OFFSETS)]
+        self.punches.append((now, offset))
+        self.count += 1
+        return first
+
+    def busy(self, now):
+        # 제한시간 전에 시작한 펀치는 내려찍기까지 재생한다.
+        if self.broken_at is not None and now < self.broken_at + .12:
+            return True  # 종료 직전의 첫 피격도 그림이 바뀐 뒤 전환한다.
+        return bool(self.punches) and now < self.punches[-1][0] + self.PUNCH_SECONDS
