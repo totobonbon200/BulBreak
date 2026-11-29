@@ -46,3 +46,5 @@ class RestAnimation:
             punch = images.get('punch')
             if punch is None:
                 draw_frame(assets.effect_attack_sheet, 1, 4, (0, 3), x, y, 108, 144)
+            else:
+                punch.draw(x, y, 108, 144)
