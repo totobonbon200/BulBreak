@@ -78,10 +78,18 @@ class ConstraintNotice:
                 CAT_CONSTRAINT: f'{"미로" if mode == "maze_mode" else "전투"} 시야를 가리는 고양이',
                 'battle_rhythm': '두 패턴 따라 입력 · 실패한 패턴마다 체력 1 감소'}.get(self.selected, '')
 
-    def draw(self, font):
+    def draw(self, font, assets=None):
         if self.pending is not None:
             panel(100, 100, 500, 500, dark=True, outline=False)
             draw_notice_title(font, self.title())
+            if assets is not None:
+                self.draw_new_constraint(assets)
+
+    def draw_new_constraint(self, assets):
+        # 새 제약은 왼쪽 그림과 오른쪽 한 줄 설명으로 안내한다.
+        if self.selected == 'maze_tetris':
+            for x, y in ((147, 231), (161, 231), (175, 231), (161, 245)):
+                draw_rectangle(x, y, x + 12, y + 12, 255, 215, 65, filled=True)
 
     def draw_result(self, assets, now):
         if self.start_health is not None:
