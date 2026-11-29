@@ -7,3 +7,13 @@ class RestAnimation:
     PUNCH_SECONDS = .36
     OFFSETS = (0, -46, 46, -87, 87, -24, 24)
 
+    def __init__(self):
+        self.broken_at = None
+        self.punches = []
+        self.count = 0
+
+    def hit(self, now):
+        # 첫 펀치가 닿을 때 캐릭터 그림을 한 번만 바꾼다.
+        first = self.broken_at is None
+        if first:
+            self.broken_at = now + self.PUNCH_SECONDS
