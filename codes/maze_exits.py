@@ -25,3 +25,13 @@ class ShyExit:
                     reachable.add(cell)
                     frontier.append(cell)
         candidates = reachable - {position, maze.entrance, maze.exit}
+        if not candidates:
+            candidates = {(r, c) for r in range(maze.size) for c in range(maze.size)
+                          if (r, c) not in maze.walls} - {position, maze.entrance, maze.exit}
+        maze.exit = choice(sorted(candidates))
+        self.relocated = True
+        return 'moved' if result == 'exit' else result
+
+
+class DemandingExit:
+    ARROWS = {(-1, 0): '↑', (1, 0): '↓', (0, -1): '←', (0, 1): '→'}
