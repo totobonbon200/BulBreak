@@ -56,3 +56,13 @@ class TetrisMaze(Maze):
         position, result = super().step(position, direction)
         if result == 'exit' and self.locked:
             return position, 'moved'
+        return position, result
+
+    def draw(self, sheet, font, now=0.0, *, show_exit=True):
+        super().draw(sheet, font, now, show_exit=show_exit and self.exit not in self.locked)
+        if self.placed == len(self.blocks):
+            return
+        # 아직 놓이지 않은 블록은 선택된 변에서 통로 자리로 미끄러진다.
+        progress = min(1, max(0, (now - self.started) / self.interval - self.placed))
+        dx, dy = self.sides[self.placed]
+        offset = (1 - progress) * self.DISPLAY_SIZE
