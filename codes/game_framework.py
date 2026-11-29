@@ -9,6 +9,7 @@ from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.hud import draw_hud, info_text
 from codes.menu_modes import GameOverMenu
+from codes.rest_animation import RestAnimation
 from codes.scene_rotation import SceneRotation
 from pico2d import SDLK_SPACE
 from pico2d import SDL_KEYDOWN, SDL_KEYUP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_UP, get_time
@@ -111,16 +112,18 @@ class GameFramework:
         # 휴식은 해당 미로 또는 전투를 제한시간 동안 대체한다.
         active = self.state in self.TIMED_MODES and 'rest' in self.notice.active
         self.rest_until = self.clock() + self._current_rules().max_idle_time if active else None
+        self.rest_animation = RestAnimation() if active else None
 
     def _update_rest(self, now):
         mode = self.modes[self.state]
         mode.now = now
-        if now < self.rest_until:
+        if now < self.rest_until or self.rest_animation.busy(now):
             return
         if self.state == 'maze_mode':
             mode.complete_maze()
             if self.modes[self.state] is mode and self.notice.pending is None:
-                self._start_rest()
+                # 같은 휴식 제약의 두 번째 미로에는 첫 피격 상태를 넘긴다.
+                self.rest_until = now + self._current_rules().max_idle_time
         else:
             mode.successes = mode.CLEAR_ATTACKS
             mode.finish_if_cleared()
@@ -136,7 +139,7 @@ class GameFramework:
     def _draw_rest(self, now):
         mode = self.modes[self.state]
         draw_hud(mode.assets, self._current_rules(), now, getattr(mode, 'completed', 0), timer_paused=True)
-        info_text(mode.assets.notice_font, 260, 350, '휴식')
+        self.rest_animation.draw(mode.assets, now)
         info_text(mode.assets.font, 214, 300, '키를 누르면 체력이 줄어듭니다')
         info_text(mode.assets.font, 256, 259, f'{max(0, self.rest_until - now):.1f}초 남음')
 
