@@ -170,6 +170,13 @@ class MazeMode:
         if isinstance(self.maze, TetrisMaze):
             was_building = bool(self.maze.locked)
             self.maze.update(now)
+            if was_building and not self.maze.locked and self.player.position == self.maze.exit:
+                play_go_sound(self.assets)
+                self.complete_maze()
+                return
+        if self.bomber is not None or (self.demanding_exit is not None
+                                       and self.demanding_exit.attacking(now)):
+            self.player.rules.last_update = now  # 폭탄 판정과 피격 연출 중에는 타이머를 멈춘다.
         self.player.update(now)
         if self.bomber is not None and self.player.is_playing and now >= self.bomber.deadline:
             self.resolve_bomber(now)
@@ -193,7 +200,8 @@ class MazeMode:
         self.maze.draw(sheet, font, self.now, show_exit=self.bomber is None and not self.darkness)
         if self.bomber is not None and self.player.is_playing:
             self.bomber.draw(self.maze, self.assets, self.now)
-        self.player.draw(self.assets.character_sheet, self.maze, self.now)
+        if self.demanding_exit is None or not self.demanding_exit.attacking(self.now):
+            self.player.draw(self.assets.character_sheet, self.maze, self.now)
         if self.darkness:
             draw_darkness(*self.maze.center(self.player.position), self.maze.cell_size * 1.5)
             draw_exit_hint(sheet, self.maze, self.player.position)
