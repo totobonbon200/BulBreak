@@ -7,3 +7,13 @@ from codes.clap_sound import play_go_sound
 from codes.hud import info_text
 
 
+class ShyExit:
+    def __init__(self):
+        self.relocated = False
+
+    def after_step(self, maze, position, result):
+        # 첫 접근에서만 현재 위치와 이어진 다른 통로를 고른다.
+        distance = sum(abs(a - b) for a, b in zip(position, maze.exit))
+        if self.relocated or distance > 1:
+            return result
+        reachable = {position}
