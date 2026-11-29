@@ -16,3 +16,13 @@ class TetrisMaze(Maze):
     )
     DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
+    def __init__(self, now, idle_limit):
+        self.size = 6
+        turns, mirror = randrange(4), choice((False, True))
+        self.blocks = [tuple(self.rotate(cell, turns, mirror) for cell in block)
+                       for block in self.SHAPES]
+        self.entrance = self.blocks[0][0]
+        self.exit = choice(choice(self.blocks[2:]))
+        self.started = now
+        self.interval = idle_limit / (2 * len(self.blocks))
+        self.sides = [choice(self.DIRECTIONS) for _ in self.blocks]
