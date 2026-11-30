@@ -1,6 +1,6 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md의 최신 기준을 확인한다.
 """미로와 전투가 공유하는 파괴 이미지와 게임오버 결과 연출."""
-from math import tau
+from math import sin, tau
 from codes.animation import draw_frame
 
 def draw_crack(sheet, opacity):
