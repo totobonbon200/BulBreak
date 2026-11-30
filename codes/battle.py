@@ -315,6 +315,12 @@ class BattleMode:
                 self.rules.health -= 1
         self.finish_if_cleared()
 
+    def player_position(self):
+        if self.building is None:
+            return 240, 200, 130
+        size = self.building.PLAYER_SIZE
+        return self.building.CENTER_X, self.building.feet + size / 2, size
+
     def draw_player(self, x, y, size):
         # 일반 전투와 건물부수기가 같은 주인공 애니메이션을 그린다.
         attacking = self.visual_state in ('attack', 'parry')
@@ -333,8 +339,7 @@ class BattleMode:
             self.draw_standard_scene()
         else:
             self.building.draw(self.assets)
-            size = self.building.PLAYER_SIZE
-            self.draw_player(self.building.CENTER_X, self.building.feet + size / 2, size)
+            self.draw_player(*self.player_position())
         self.draw_status()
         if self.explosion is not None:
             self.explosion.draw_result(self.assets, self.now)  # 결과는 메뉴와 전투 이미지 위에 그린다.
