@@ -1,5 +1,6 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md의 최신 기준을 확인한다.
 """미로와 전투가 공유하는 파괴 이미지와 게임오버 결과 연출."""
+from math import tau
 from codes.animation import draw_frame
 
 def draw_crack(sheet, opacity):
@@ -17,6 +18,14 @@ class GameOverScene:
 
     def __init__(self, started, pose, score):
         self.started, self.pose, self.score = started, pose, score
+
+    def draw_rotate(self, elapsed):
+        sheet, rows, columns, frame, x, y, size, rotation, flip = self.pose
+        progress = min(1.0, max(0.0, elapsed / self.ROTATE_END))
+        end_x, end_y = self.POSITION
+        draw_frame(sheet, rows, columns, frame, x + (end_x - x) * progress,
+                   y + (end_y - y) * progress, size, size,
+                   rotation + 3 * tau * progress, flip)
 
     def phase(self, now):
         elapsed = now - self.started
