@@ -109,15 +109,13 @@ class MazeMode:
                 return
             if self.transitioned:
                 return
-            if self.demanding_exit is not None and self.demanding_exit.direction is not None:
+            if self.demanding_exit is not None:
                 self.demanding_exit.handle_direction(self, directions[event.key])
                 return
             self.player.position, result = self.maze.step(
                 self.player.position, directions[event.key])
             if self.shy_exit is not None:
                 result = self.shy_exit.after_step(self.maze, self.player.position, result)
-            if self.demanding_exit is not None:
-                result = self.demanding_exit.after_step(result)
             if self.bomber is not None and result == 'exit':
                 result = 'moved'  # 봄버맨의 출구 성공은 폭탄 판정으로만 결정한다.
             self.player.react(self.now, result, directions[event.key])

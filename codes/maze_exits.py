@@ -47,12 +47,6 @@ class DemandingExit:
         self.started = 0.0
         self.trials = 0  # 출구에서 연출까지 마친 방향 입력만 센다.
 
-    def after_step(self, result):
-        if result == 'exit':
-            self.direction = choice(tuple(self.ARROWS))
-            return 'moved'
-        return result
-
     def set_direction(self, maze):
         # 중앙 칸에서 열린 출구까지의 방향을 화면에 표시한다.
         row, column = maze.entrance
