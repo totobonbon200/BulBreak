@@ -168,8 +168,11 @@ class MazeMode:
             # 미로 타이머를 멈추고, 곡이 끝난 뒤 결과를 잠깐 보여 준다.
             self.osm.update(now)
             if now >= self.osm.started + self.osm.DURATION + .4:
-                if self.osm.hits * 4 < len(self.osm.notes) * 3:
-                    self.framework.constraint_damage = None  # OSM은 체력 대신 채보 성공률로 판정한다.
+                # OSM은 뒤따르는 기본 미로와 별도로 곡 결과가 확정될 때 집계한다.
+                if self.osm.hits * 4 >= len(self.osm.notes) * 3:
+                    self.framework.award_constraint_score(self)
+                else:
+                    self.framework.constraint_damage = None
                 self.osm = None
                 self.complete_maze()
             return
