@@ -85,7 +85,13 @@ class DemandingExit:
             mode.maze.choose_exit()
             self.set_direction(mode.maze)
 
-    def draw_body(self, assets, x, y):
+    def draw_body(self, assets, x, y, shake_time=None):
+        # 몸체는 빠르게 흔들고 양옆과 아래의 손은 제자리에 둔다.
+        dx, dy, angle = 0.0, 0.0, pi / 3
+        if shake_time is not None:
+            dx = 19 * sin(shake_time * 116)
+            dy = 12 * sin(shake_time * 149)
+            angle += .32 * sin(shake_time * 91)
         sheet = getattr(assets, 'maze_gumjjok', None)
         if sheet is None:
             draw_frame(assets.maze_sheet, 2, 4, (0, 0), x, y, 115, 115, pi / 3)
