@@ -117,7 +117,8 @@ class GameFramework:
         # 기존 전환 결과의 무피해 기준을 사용하고 같은 제약은 한 번만 센다.
         if not self.game_over_active and self.constraint_damage == self._current_rules().damage_count:
             mode.score += 1
-            play_effect(mode.assets, 'ready')  # 돌파 점수가 실제로 오를 때 한 번 재생한다.
+            if self.rest_until is None:
+                play_effect(mode.assets, 'ready')  # 휴식 이외의 점수 획득만 알린다.
         self.constraint_damage = None
 
     def _constraint_health(self):
@@ -192,7 +193,8 @@ class GameFramework:
             previous, count = self.damage_snapshot
             if rules is previous and rules.damage_count != count:
                 self.damage_at = self.clock() if now is None else now
-                play_effect(self.modes[self.state].assets, 'glass')
+                if self.rest_until is None:
+                    play_effect(self.modes[self.state].assets, 'glass')
             self.damage_snapshot = rules, rules.damage_count
         if self.running and self.game_over_scene is None and self.game_over_active:
             now = self.clock() if now is None else now
