@@ -154,9 +154,13 @@ class GameFramework:
 
     def _draw_rest(self, now):
         mode = self.modes[self.state]
-        draw_hud(mode.assets, self._current_rules(), now, getattr(mode, 'completed', 0), timer_paused=True)
+        rules = self._current_rules()
+        draw_hud(mode.assets, rules, now, getattr(mode, 'completed', 0), timer_paused=True)
         if not self.game_over_active:
             self.rest_animation.draw(mode.assets, now)
+            # 현재 휴식이 시작된 뒤 0.8초가 지나면 캐릭터 위에 표시한다.
+            if now >= (self.rest_until - rules.max_idle_time) + .8:
+                info_text(mode.assets.notice_font, 264, 385, 'ㅋㅋㅋ')
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
