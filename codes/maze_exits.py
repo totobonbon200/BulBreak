@@ -77,7 +77,8 @@ class DemandingExit:
         if self.trials == self.TRIALS_PER_EXIT:
             mode.complete_maze()
         else:
-            self.direction = choice(tuple(self.ARROWS))
+            mode.maze.choose_exit()
+            self.set_direction(mode.maze)
 
     def draw_body(self, assets, x, y):
         sheet = getattr(assets, 'maze_gumjjok', None)

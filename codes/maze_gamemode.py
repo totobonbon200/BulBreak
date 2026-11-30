@@ -54,7 +54,7 @@ class MazeMode:
         if 'maze_demanding_exit' in active:
             maze = CrossMaze()  # 중앙 출구와 같은 배치에서 첫 방향을 바로 고른다.
             self.demanding_exit = DemandingExit()
-            self.demanding_exit.after_step('exit')
+            self.demanding_exit.set_direction(maze)
             return maze
         if 'maze_tetris' in active:
             return TetrisMaze(now, GameOverRules.MAZE_LIMIT)
