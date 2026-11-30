@@ -53,14 +53,13 @@ class DemandingExit:
         return result
 
     def handle_direction(self, mode, direction):
-        # 연출 동안 이동을 막고 끝나면 같은 방향을 다시 요구한다.
-        if self.attacking(mode.now):
+        if self.pressed is not None:
             return
+        self.pressed, self.started = direction, mode.framework.clock()
         if direction == self.direction:
             play_go_sound(mode.assets)
-            mode.complete_maze()
-            return
-        self.attack = Animation(((0, 1), (0, 2), (0, 3)) * 2, mode.now, .12)
+        else:
+            mode.framework.constraint_damage = None  # 실패로 통과하면 돌파 점수는 주지 않는다.
 
     def finish_if_ready(self, mode, now):
         failed = self.pressed != self.direction
