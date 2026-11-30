@@ -188,7 +188,14 @@ class GameFramework:
         if self.running and self.game_over_scene is None and self.game_over_active:
             now = self.clock() if now is None else now
             mode = self.modes[self.state]
-            self.game_over_scene = GameOverScene(now, mode.game_over_pose(), mode.score)
+            pose = self._game_over_pose(mode, now)
+            self.game_over_scene = GameOverScene(now, pose, mode.score)
+
+    def _game_over_pose(self, mode, now):
+        if self.rest_animation is not None:
+            return self.rest_animation.game_over_pose(mode.assets)
+        pose = mode.game_over_pose()
+        return self.rotation.game_over_pose(now, pose) if self.rotation is not None else pose
 
     def handle_event(self, event):
         if self.notice.pending is not None:
