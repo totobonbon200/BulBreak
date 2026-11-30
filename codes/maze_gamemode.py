@@ -200,8 +200,11 @@ class MazeMode:
                 self.complete_maze()
                 return
         if self.demanding_exit is not None and self.demanding_exit.pressed is not None:
-            self.player.rules.last_update = now
-            self.demanding_exit.finish_if_ready(self, now)
+            rules = self.player.rules
+            elapsed = self.demanding_exit.countdown_elapsed(rules, now)
+            rules.update(now, countdown_seconds=elapsed)
+            if not rules.is_over:
+                self.demanding_exit.finish_if_ready(self, now)
             return
         if self.bomber is not None:
             self.player.rules.last_update = now  # 폭탄 판정 중에는 타이머를 멈춘다.
@@ -241,7 +244,6 @@ class MazeMode:
             draw_exit_hint(sheet, self.maze, self.player.position)
         framework = getattr(self, 'framework', None)
         paused = (self.bomber is not None or self.is_game_over
-                  or (self.demanding_exit is not None and self.demanding_exit.pressed is not None)
                   or getattr(framework, 'timer_paused', False) is True)
         draw_hud(self.assets, self.player.rules, self.now, self.completed, timer_paused=paused)
         if not self.is_game_over and self.demanding_exit is not None:
