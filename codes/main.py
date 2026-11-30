@@ -36,6 +36,8 @@ class Assets:
             'glass': load_optional_audio(audio / 'Smash/glass_shatter.wav', 48) or self.go_sound,
             'concrete': load_optional_audio(audio / 'Smash/concrete_break.wav', 55),
             'ready': load_optional_audio(audio / 'EDM/ready.wav', 60),
+            'switch': load_optional_audio(audio / 'Transition/transition_switch.wav', 40),
+            'arcade': load_optional_audio(audio / 'Transition/transition_arcade_B.wav', 42),
         }
         # 휴식 그림은 제공된 PNG가 있을 때 불러온다.
         self.rest_images = {}
