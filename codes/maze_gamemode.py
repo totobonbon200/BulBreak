@@ -8,7 +8,7 @@ from codes.maze_bomber import BomberRound, choose_spawn
 from codes.maze_darkness import draw_darkness, draw_exit_hint
 from codes.maze_exits import DemandingExit, ShyExit
 from codes.tetris_maze import TetrisMaze
-from codes.clap_sound import play_go_sound
+from codes.clap_sound import play_effect, play_go_sound
 from codes.cross_maze import CrossMaze
 from codes.gameover import GameOverRules
 from codes.hud import draw_hud
@@ -137,6 +137,8 @@ class MazeMode:
                             'blocked': '미로의 경계입니다',
                             'moved': '방향키: 이동 / 벽은 두 번 공격',
                             'exit': '다음 미로'}[result]
+            if result == 'broken':
+                play_effect(self.assets, 'glass')
             if result == 'exit':
                 play_go_sound(self.assets)
                 if self.cross_enabled:
