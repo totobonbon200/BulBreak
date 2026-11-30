@@ -103,6 +103,8 @@ class GameFramework:
         self._start_play_tracking()
         if self.state in self.TIMED_MODES and self.notice.enabled and self.notice.active:
             self.notice.start_health = self._constraint_health()
+        if self.state in (*self.TIMED_MODES, 'osm_mode') and self.previous_mode not in self.TIMED_MODES:
+            play_effect(getattr(mode, 'assets', None), 'arcade')
         self.visited.add(self.state)
 
     def _start_play_tracking(self):
@@ -242,6 +244,7 @@ class GameFramework:
         if self.notice.pending is not None:
             target = self.notice.finish(now)
             if target is not None:
+                play_effect(self.modes[self.state].assets, 'switch')
                 self._change_mode(target)
             return  # 안내 중에는 일반 타이머와 적 큐를 진행하지 않는다.
         if self.game_over_active:
