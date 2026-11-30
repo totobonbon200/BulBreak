@@ -277,7 +277,10 @@ class GameFramework:
             self.notice.draw(assets.notice_font, assets)
             self.notice.draw_result(assets, now)
         if self.game_over_active:
-            self.game_over_menu.draw()
+            self.note_game_over(now)
+            self.game_over_scene.draw(self.modes[self.state].assets, now)
+            if self.game_over_scene.phase(now) == 'ready':
+                self.game_over_menu.draw()
         elif self.state in self.TIMED_MODES:
             # 왼쪽 체력 표시와 오른쪽 패널 사이에 누적 돌파 수를 표시한다.
             mode = self.modes[self.state]
