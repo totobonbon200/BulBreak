@@ -37,9 +37,9 @@ class ShyExit:
 
 
 class DemandingExit:
-    # 방향으로 움직였다 돌아온 뒤 실패 시 구타를 재생한다.
+    # 방향으로 움직였다 돌아온 뒤 오답이면 흔들림을 재생한다.
     TRIALS_PER_EXIT = 6
-    PUNCH_SECONDS = 1.5
+    FAILURE_SECONDS = 1.5
     ARROWS = {(-1, 0): '↑', (1, 0): '↓', (0, -1): '←', (0, 1): '→'}
 
     def __init__(self):
@@ -71,12 +71,12 @@ class DemandingExit:
         if self.pressed == self.direction:
             return 0.0
         start = self.started + 2 * rules.animation_frame_seconds
-        overlap = min(now, start + self.PUNCH_SECONDS) - max(rules.last_update, start)
+        overlap = min(now, start + self.FAILURE_SECONDS) - max(rules.last_update, start)
         return max(0.0, overlap) / 3
 
     def finish_if_ready(self, mode, now):
         failed = self.pressed != self.direction
-        duration = 2 * mode.player.rules.animation_frame_seconds + (self.PUNCH_SECONDS if failed else 0)
+        duration = 2 * mode.player.rules.animation_frame_seconds + (self.FAILURE_SECONDS if failed else 0)
         if now < self.started + duration:
             return
         self.trials += 1
@@ -116,7 +116,7 @@ class DemandingExit:
         if self.direction is None:
             return
         elapsed = mode.now - (self.started + 2 * mode.player.rules.animation_frame_seconds)
-        shaking = self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.PUNCH_SECONDS
+        shaking = self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.FAILURE_SECONDS
         self.draw_trial(mode, elapsed if shaking else None)
         if shaking:
             draw_rectangle(0, 0, get_canvas_width() - 1, get_canvas_height() - 1,
