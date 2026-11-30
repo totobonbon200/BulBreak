@@ -62,6 +62,12 @@ class DemandingExit:
             return
         self.attack = Animation(((0, 1), (0, 2), (0, 3)) * 2, mode.now, .12)
 
+    def finish_if_ready(self, mode, now):
+        failed = self.pressed != self.direction
+        duration = self.NUDGE_SECONDS + (self.PUNCH_SECONDS if failed else 0)
+        if now >= self.started + duration:
+            mode.complete_maze()
+
     def attacking(self, now):
         return self.attack is not None and not self.attack.finished(now)
 
