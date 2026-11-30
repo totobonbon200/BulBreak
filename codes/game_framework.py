@@ -99,12 +99,12 @@ class GameFramework:
         first_visit = self.state not in self.visited
         mode.enter(first_visit)
         self._start_rest()
-        self._start_constraint_score()
+        self._start_play_tracking()
         if self.state in self.TIMED_MODES and self.notice.enabled and self.notice.active:
             self.notice.start_health = self._constraint_health()
         self.visited.add(self.state)
 
-    def _start_constraint_score(self):
+    def _start_play_tracking(self):
         timed = self.state in self.TIMED_MODES
         self.damage_snapshot = (self._current_rules(), self._current_rules().damage_count) if timed else (None, 0)
         active = timed and self.notice.active
@@ -174,7 +174,7 @@ class GameFramework:
         self._start_rotation()
         self.modes[self.state].enter(False)
         self._start_rest()
-        self._start_constraint_score()
+        self._start_play_tracking()
         self.game_over_menu.enter(False)
         self.game_over_scene = None
         self.damage_at = None
