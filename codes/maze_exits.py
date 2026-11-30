@@ -100,6 +100,12 @@ class DemandingExit:
     def draw(self, mode):
         if self.direction is None:
             return
+        self.draw_trial(mode)
+        elapsed = mode.now - self.started - self.NUDGE_SECONDS
+        if self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.PUNCH_SECONDS:
+            self.draw_punch(mode.assets, elapsed)
+
+    def draw_previous(self, mode):
         assets, now, maze = mode.assets, mode.now, mode.maze
         x, y = maze.center(maze.exit)
         if self.attacking(now):
