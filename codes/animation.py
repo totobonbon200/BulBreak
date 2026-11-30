@@ -1,4 +1,5 @@
 """경과 시간으로 시트 프레임을 선택한다."""
+# 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 
 
 class Animation:
@@ -28,16 +29,17 @@ class Animation:
         return self.frames[index]
 
 
-def draw_frame(sheet, rows, columns, frame, x, y, width, height, rotation=0.0):
+def draw_frame(sheet, rows, columns, frame, x, y, width, height, rotation=0.0, flip=''):
     """frame의 행·열은 위에서부터 세는 0 기반 좌표이다."""
     row, column = frame
     left = column * sheet.w // columns
     right = (column + 1) * sheet.w // columns
     top = row * sheet.h // rows
     bottom = (row + 1) * sheet.h // rows
-    if rotation:
+    # 이동 연출 동안에도 발동 순간의 좌우 방향을 유지한다.
+    if rotation or flip:
         sheet.clip_composite_draw(left, sheet.h - bottom, right - left, bottom - top,
-                                  rotation, '', x, y, width, height)
+                                  rotation, flip, x, y, width, height)
     else:
         sheet.clip_draw(left, sheet.h - bottom, right - left, bottom - top,
                         x, y, width, height)
