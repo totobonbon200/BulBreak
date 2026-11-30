@@ -124,7 +124,7 @@ class ConstraintNotice:
                 'rest': '[미로/전투] 휴식',
                 'battle_building': '[전투] 건물부수기',
                 'battle_explosion': '[전투] 터질듯한 과제???',
-                'battle_hidden_enemy': '[전투] 내맘인데?',
+                'battle_hidden_enemy': '[전투] 눈치백단',
                 'scene_rotation': '[미로/전투] 세상이 미쳐 돌아가는구나',
                 'reverse': '[미로/전투] 리버스',
                 CAT_CONSTRAINT: '고양이다아아아아',

@@ -358,7 +358,7 @@ class BattleMode:
                    350, 360, 150, 150)
         if self.rhythm is None and self.enemy.state == 'prepare':
             column = ('left', 'right', 'up', 'down').index(self.enemy.direction)
-            frame = (0, 1) if self.hidden_enemy else (1, column)  # 내맘인데?는 방향 대신 X를 표시한다.
+            frame = (0, 1) if self.hidden_enemy else (1, column)  # 눈치백단은 방향 대신 X를 표시한다.
             draw_frame(self.assets.effect_sheet, 2, 4, frame,
                        350, 465, 65, 65)
         player_x, player_y = 240, 200
@@ -383,7 +383,7 @@ class BattleMode:
     def draw_status(self):
         paused = self.rhythm is not None or self.cleared or self.framework.timer_paused is True
         draw_hud(self.assets, self.rules, self.now, 2, timer_paused=paused)
-        if not self.hidden_enemy:  # 내맘인데?는 적의 남은 체력을 가린다.
+        if not self.hidden_enemy:  # 눈치백단은 적의 남은 체력을 가린다.
             draw_enemy_health(self.CLEAR_ATTACKS - self.successes, self.CLEAR_ATTACKS)
         if self.countdown is not None:
             frame = self.countdown.frame(self.now)
