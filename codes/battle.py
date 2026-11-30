@@ -311,6 +311,7 @@ class BattleMode:
             if self.assets.explosion_sound is not None:
                 self.assets.explosion_sound.play()
             if self.successes < self.CLEAR_ATTACKS:
+                self.framework.constraint_damage = None  # 체력과 별개로 과제 제한시간 실패를 확인한다.
                 self.rules.health -= 1
         self.finish_if_cleared()
 
