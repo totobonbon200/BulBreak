@@ -12,7 +12,7 @@ from codes.battle import BattleMode
 from codes.cat_constraint import CatEffect
 from codes.cat_video import LoopingVideo
 from codes.clap_sound import load_clap, load_explosion, load_glass_break, load_page_turn
-from codes.clap_sound import load_osm_music
+from codes.clap_sound import load_optional_audio, load_osm_music
 from codes.game_framework import GameFramework
 from codes.menu_modes import create_menus
 from codes.osm_mode import OsmMode
@@ -30,6 +30,13 @@ class Assets:
             clap_volume = self.clap_sound.get_volume() if self.clap_sound is not None else 128
             self.go_sound.set_volume(round(clap_volume * .85))
         root = Path(__file__).resolve().parents[1]
+        # 새 효과음은 플레이 이벤트에 맞춰 필요한 클립만 재생한다.
+        audio = root / 'resources/audio'
+        self.audio_effects = {
+            'glass': load_optional_audio(audio / 'Smash/glass_shatter.wav', 48) or self.go_sound,
+            'concrete': load_optional_audio(audio / 'Smash/concrete_break.wav', 55),
+            'ready': load_optional_audio(audio / 'EDM/ready.wav', 60),
+        }
         # 휴식 그림은 제공된 PNG가 있을 때 불러온다.
         self.rest_images = {}
         for name in ('character_rest', 'character_broken', 'punch'):
