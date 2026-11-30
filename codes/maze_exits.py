@@ -65,6 +65,15 @@ class DemandingExit:
     def attacking(self, now):
         return self.attack is not None and not self.attack.finished(now)
 
+    def draw_body(self, assets, x, y):
+        sheet = getattr(assets, 'maze_gumjjok', None)
+        if sheet is None:
+            draw_frame(assets.maze_sheet, 2, 4, (0, 0), x, y, 115, 115, pi / 3)
+            return
+        draw_frame(sheet, 1, 2, (0, 0), x, y, 220, 220, pi / 3)
+        for dx, dy in ((-117, 0), (117, 0), (0, -108)):
+            draw_frame(sheet, 1, 2, (0, 1), x + dx, y + dy, 142, 142)
+
     def draw(self, mode):
         if self.direction is None:
             return
