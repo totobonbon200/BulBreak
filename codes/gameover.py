@@ -9,6 +9,7 @@ class GameOverRules:
     ACTION_BONUS = 1.0
     MAZE_LIMIT = 3.0
     invincible = False
+    damage_count = 0
 
     def __init__(self, now=0.0, rule=None, mode="battle"):
         self.mode = mode
@@ -28,7 +29,11 @@ class GameOverRules:
 
     @health.setter
     def health(self, value):
-        self._health = 3 if self.invincible else value
+        # 실제 피해만 기록해 회복하거나 무적으로 막은 피해를 구분한다.
+        health = 3 if self.invincible else value
+        if health < getattr(self, '_health', health):
+            self.damage_count += 1
+        self._health = health
 
     @property
     def is_over(self):
