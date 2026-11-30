@@ -54,7 +54,9 @@ class MazeMode:
         if self.rest_enabled:
             return base  # 휴식 제약은 기존의 고정 진행 시간을 사용한다.
         # 점수마다 0.1초씩 줄이되 기본 시간의 절반에서 멈춘다.
-        return max(base / 2, base - 0.1 * self.score)
+        limit = max(base / 2, base - 0.1 * self.score)
+        # 출구가 이동하는 부끄러운 출구에는 탐색 시간을 더 준다.
+        return limit * 1.5 if self.shy_exit is not None else limit
 
     def build_maze(self, now, entrance=(0, 0)):
         # 새 미로가 시작될 때 출구 제약과 블록 배치를 초기화한다.
