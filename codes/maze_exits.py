@@ -3,7 +3,7 @@
 from math import pi, sin
 from random import choice
 
-from codes.animation import Animation, draw_frame
+from codes.animation import draw_frame
 from codes.clap_sound import play_go_sound
 from codes.hud import info_text, panel
 
@@ -42,7 +42,6 @@ class DemandingExit:
 
     def __init__(self):
         self.direction = None
-        self.attack = None
         self.pressed = None
         self.started = 0.0
 
@@ -66,9 +65,6 @@ class DemandingExit:
         duration = self.NUDGE_SECONDS + (self.PUNCH_SECONDS if failed else 0)
         if now >= self.started + duration:
             mode.complete_maze()
-
-    def attacking(self, now):
-        return self.attack is not None and not self.attack.finished(now)
 
     def draw_body(self, assets, x, y):
         sheet = getattr(assets, 'maze_gumjjok', None)
@@ -104,7 +100,3 @@ class DemandingExit:
         elapsed = mode.now - self.started - self.NUDGE_SECONDS
         if self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.PUNCH_SECONDS:
             self.draw_punch(mode.assets, elapsed)
-
-    def draw_previous(self, mode):
-        assets, now, maze = mode.assets, mode.now, mode.maze
-        x, y = maze.center(maze.exit)
