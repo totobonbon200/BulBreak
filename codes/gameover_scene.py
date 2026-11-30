@@ -27,6 +27,15 @@ class GameOverScene:
                    y + (end_y - y) * progress, size, size,
                    rotation + 3 * tau * progress, flip)
 
+    def draw_broken(self, assets):
+        x, y = self.POSITION
+        broken = getattr(assets, 'rest_images', {}).get('character_broken')
+        if broken is None:
+            draw_frame(assets.character_sheet, 4, 4, (0, 3), x, y, 232, 139)
+        else:
+            broken.draw(x, y, 232, 139)
+        assets.notice_font.draw(260, y, f'돌파 {self.score}', (255, 255, 255))
+
     def phase(self, now):
         elapsed = now - self.started
         if elapsed < self.ROTATE_END:
