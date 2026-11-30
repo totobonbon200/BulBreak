@@ -67,8 +67,8 @@ class Character:
             self.animation_started = now
             self.animation_until = now + 2 * self.FRAME_SECONDS
 
-    def draw(self, sheet, maze, now):
-        width, height = sheet.w // 4, sheet.h // 4
+    def sprite_pose(self, maze, now):
+        # 벽 공격으로 이동한 위치까지 게임오버 발동 시점에 캡처한다.
         frame = 0
         if self.action_state != 'idle':
             frame = min(1, int(max(0, now - self.animation_started) / self.FRAME_SECONDS))
@@ -83,5 +83,10 @@ class Character:
             y -= row * offset
         size = maze.cell_size * .8
         flip = 'h' if self.flip_horizontal else ''
+        return frame, x, y, size, flip
+
+    def draw(self, sheet, maze, now):
+        frame, x, y, size, flip = self.sprite_pose(maze, now)
+        width, height = sheet.w // 4, sheet.h // 4
         sheet.clip_composite_draw(frame * width, 3 * height, width, height,
                                   0, flip, x, y, size, size)
