@@ -144,6 +144,7 @@ class GameFramework:
             mode.finish_if_cleared()
 
     def _damage_rest(self, now):
+        self.constraint_damage = None  # 무적으로 피해가 없어도 휴식 중 입력은 실패다.
         rules = self._current_rules()
         rules.health -= 1
         rules.last_update = now
