@@ -124,7 +124,12 @@ def main():
         was_rest_silent = rest_silent
         play_music = (not rest_silent and framework.running and framework.current_mode in framework.TIMED_MODES
                       and not framework.game_over_active and getattr(mode, 'rhythm', None) is None)
-        next_music = music if play_music else None
+        # 메뉴와 게임오버에서 같은 곡을 이어서 재생한다.
+        menu_music = framework.current_mode in ('start_mode', 'guide_mode', 'instrument_mode', 'result_mode')
+        if framework.running and not rest_silent and (menu_music or framework.game_over_active):
+            next_music = getattr(assets, 'menu_music', None)
+        else:
+            next_music = music if play_music else None
         if next_music is not playing_music:
             (next_music.repeat_play if next_music is not None else playing_music.stop)()
             playing_music = next_music
