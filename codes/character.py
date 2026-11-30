@@ -13,7 +13,6 @@ class PlayerState(Enum):
 
 class Character:
     IDLE_TIMEOUT = 3.0
-    FRAME_SECONDS = 0.15
     WALL_ATTACK_DISTANCE = 0.2
 
     def __init__(self, position, now=0.0):
@@ -66,17 +65,17 @@ class Character:
             return
         if self.action_state != 'idle':
             self.animation_started = now
-            self.animation_until = now + 2 * self.FRAME_SECONDS
+            self.animation_until = now + 2 * self.rules.animation_frame_seconds
 
     def sprite_pose(self, maze, now):
         # 벽 공격으로 이동한 위치까지 게임오버 발동 시점에 캡처한다.
         frame = 0
         if self.action_state != 'idle':
-            frame = min(1, int(max(0, now - self.animation_started) / self.FRAME_SECONDS))
+            frame = min(1, int(max(0, now - self.animation_started) / self.rules.animation_frame_seconds))
         x, y = maze.center(self.position)
         if self.action_state == 'wall_attack':
             progress = min(1.0, max(0.0, now - self.animation_started)
-                           / (2 * self.FRAME_SECONDS))
+                           / (2 * self.rules.animation_frame_seconds))
             frame = 1 if progress < 0.5 else 0
             offset = (1 - abs(2 * progress - 1)) * maze.cell_size * self.WALL_ATTACK_DISTANCE
             row, column = self.attack_direction
