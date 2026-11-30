@@ -51,11 +51,12 @@ class Character:
         self.rules.enter_maze(now, idle_limit=idle_limit)
         self.finish_action()
 
-    def react(self, now, result='moved', direction=(0, 0)):
+    def react(self, now, result='moved', direction=(0, 0), *, use_idle_timer=True):
         if not self.is_playing:
             return
         self.flip_horizontal = direction == (0, -1)
-        self.rules.record_action(now)
+        if use_idle_timer:
+            self.rules.record_action(now)
         if result in ('moved', 'exit'):
             self.start_move()
         elif result in ('hit', 'broken'):
