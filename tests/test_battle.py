@@ -262,6 +262,7 @@ class BattleTests(unittest.TestCase):
         press(self.mode, SDLK_LEFT)
         self.mode.update(2)
         self.mode.rules.remaining = .1
+        self.mode.rules.health = 1
         self.mode.rules.ACTION_BONUS = 0
         press(self.mode, SDLK_UP)
         self.assertTrue(self.mode.is_game_over)
