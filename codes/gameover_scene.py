@@ -19,6 +19,15 @@ class GameOverScene:
     def __init__(self, started, pose, score):
         self.started, self.pose, self.score = started, pose, score
 
+    def draw(self, assets, now):
+        draw_crack(assets.maze_sheet, .5)  # 기존 치명타 파괴 이미지를 결과 연출 뒤에 유지한다.
+        elapsed = now - self.started
+        if self.phase(now) == 'rotate':
+            self.draw_rotate(elapsed)
+            return
+        self.draw_broken(assets)
+        if elapsed >= self.STAMP_START:
+            self.draw_stamp(assets, elapsed)
     def draw_rotate(self, elapsed):
         sheet, rows, columns, frame, x, y, size, rotation, flip = self.pose
         progress = min(1.0, max(0.0, elapsed / self.ROTATE_END))
