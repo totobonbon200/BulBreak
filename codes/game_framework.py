@@ -157,8 +157,6 @@ class GameFramework:
         draw_hud(mode.assets, self._current_rules(), now, getattr(mode, 'completed', 0), timer_paused=True)
         if not self.game_over_active:
             self.rest_animation.draw(mode.assets, now)
-        info_text(mode.assets.notice_font, 276, 93, '휴식')
-        info_text(mode.assets.font, 256, 62, f'{max(0, self.rest_until - now):.1f}초 남음')
 
     def _start_rotation(self):
         # 일반 진입과 재시작마다 회전 기준을 새로 고른다.
