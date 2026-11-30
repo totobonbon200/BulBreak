@@ -44,6 +44,15 @@ class GameOverScene:
             return 1
         return 2 + int(max(0, attached_for) / .15) % 2
 
+    def draw_stamp(self, assets, elapsed):
+        flight = min(1.0, (elapsed - self.STAMP_START) / .4)
+        attached_for = elapsed - (self.STAMP_START + .4)
+        shake = max(0.0, 1.0 - max(0.0, attached_for) / .3)
+        x = 328 + 9 * shake * sin(tau * 15 * max(0.0, attached_for))
+        size = 138 * (1 + 2.5 * (1 - flight) ** 2)
+        draw_frame(assets.result_sheet, 2, 4, (0, self.stamp_column(attached_for)),
+                   x, 335 + 315 * (1 - flight) ** 2, size, size)
+
     def phase(self, now):
         elapsed = now - self.started
         if elapsed < self.ROTATE_END:
