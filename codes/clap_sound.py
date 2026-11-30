@@ -10,6 +10,12 @@ from pico2d import load_wav
 
 EXPLOSION_SECONDS = .23  # 폭발음 합성과 결과 전환에 같은 길이를 사용한다.
 
+def play_effect(assets, name):
+    sound = getattr(assets, 'audio_effects', {}).get(name)
+    if sound is not None:
+        sound.play()
+
+
 def play_go_sound(assets):
     # 오디오를 사용할 수 없을 때는 게임 진행만 유지한다.
     sound = getattr(assets, 'go_sound', None)
