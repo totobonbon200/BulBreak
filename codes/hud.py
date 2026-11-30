@@ -36,13 +36,13 @@ def draw_progress(assets, current):
 
 def draw_timer(rules, now, paused):
     # 멈추면 남은 시간과 관계없이 막대 전체를 흰색으로 채운다.
-    left, right = 542, 754
-    draw_rectangle(left, 481, right, 510, 55, 55, 55, filled=True)
+    left, right = 32, 256  # 왼쪽 체력 아이콘 아래에 둔다.
+    draw_rectangle(left, 514, right, 528, 55, 55, 55, filled=True)
     fraction = 1.0 if paused else min(1.0, rules.idle_remaining(now) / rules.max_idle_time)
     color = (255, 255, 255) if paused else (255, 220, 0)
     end = left + int((right - left) * fraction)
     if end > left:
-        draw_rectangle(left, 481, end, 510, *color, filled=True)
+        draw_rectangle(left, 514, end, 528, *color, filled=True)
 
 
 def draw_hud(assets, rules, now, completed, *, timer_paused=False):
