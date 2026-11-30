@@ -99,6 +99,8 @@ def main():
     framework = GameFramework(modes, cat_effect=assets.cat_effect)
     for mode in modes.values():
         mode.framework = framework
+    music = getattr(assets, 'play_music', None)
+    music_playing = False
     while framework.running:
         framework.update(get_time())
         for event in get_events():
@@ -109,6 +111,13 @@ def main():
             framework.handle_event(event)
             if framework.current_mode != previous:
                 break
+        # 리듬 전투와 OSM에는 각자의 박자 소리만 들리게 한다.
+        mode = modes.get(framework.current_mode)
+        play_music = (framework.running and framework.current_mode in framework.TIMED_MODES
+                      and not framework.game_over_active and getattr(mode, 'rhythm', None) is None)
+        if music is not None and play_music != music_playing:
+            (music.repeat_play if play_music else music.stop)()
+            music_playing = play_music
         if not framework.running:
             break
         clear_canvas()
