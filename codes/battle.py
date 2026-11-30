@@ -266,8 +266,9 @@ class BattleMode:
         ready = self.rhythm.finished if self.rhythm is not None else self.successes >= self.CLEAR_ATTACKS
         if self.explosion is not None:
             ready = self.explosion.result_at is not None and not self.explosion.showing_result(self.now)
-        if ready and not self.is_game_over:
+        if ready and not self.is_game_over and not self.cleared:
             self.cleared = True
+            self.framework.award_constraint_score(self)  # 세션을 넘기기 전에 점수를 확정한다.
             # 제약 한 판의 전투를 마치면 선택 화면으로 돌아간다.
             if getattr(self.framework, 'practicing_constraint', False) is True:
                 self.framework.change_mode('instrument_mode')
