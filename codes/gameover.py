@@ -75,10 +75,8 @@ class GameOverRules:
     def record_wrong_defense(self, health_damage=0):
         self.remaining = max(0.0, self.remaining - 0.5)
         self.health = max(0, self.health - health_damage)
-        if self.remaining <= 0:
-            self.health = 0
-        if self.is_over:
-            self.remaining = 0.0
+        # 방어 실패로 타이머가 소진된 경우에도 공통 피해 판정을 적용한다.
+        self.update(self.last_update)
 
     def idle_remaining(self, now):
         return max(0.0, self.remaining - max(0.0, now - self.last_update))

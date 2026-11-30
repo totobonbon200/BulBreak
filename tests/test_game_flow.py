@@ -230,7 +230,7 @@ class GameFlowTests(unittest.TestCase):
         rules.enter_battle(103)
         rules.remaining = 0.5
         rules.record_wrong_defense()
-        self.assertTrue(rules.is_over)
+        self.assertEqual((rules.health, rules.remaining), (2, 3))
 
     def test_regular_input_preserves_health_and_recovers_time(self):
         rules = GameOverRules(rule=2)
