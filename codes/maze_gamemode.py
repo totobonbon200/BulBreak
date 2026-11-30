@@ -62,7 +62,7 @@ class MazeMode:
 
     @property
     def is_game_over(self):
-        return not self.player.is_playing
+        return self.player.rules.is_over
 
     def enter(self, first_visit):
         self.held.clear()
@@ -134,7 +134,11 @@ class MazeMode:
 
     def complete_maze(self):
         # 실제 출구와 폭탄 판정이 같은 미로 완료 흐름을 사용한다.
+        if self.is_game_over:
+            return  # 마지막 입력으로 체력을 모두 잃으면 완료보다 게임오버가 우선이다.
         self.completed += 1
+        if self.completed == 2 or getattr(self.framework, 'practicing_constraint', False) is True:
+            self.framework.award_constraint_score(self)
         if self.completed == 2:
             battle = self.framework.modes['battle_mode']
             battle.pending_session = (self.player.rules, self.score)
