@@ -94,9 +94,9 @@ class DemandingExit:
             angle += .32 * sin(shake_time * 91)
         sheet = getattr(assets, 'maze_gumjjok', None)
         if sheet is None:
-            draw_frame(assets.maze_sheet, 2, 4, (0, 0), x, y, 115, 115, pi / 3)
+            draw_frame(assets.maze_sheet, 2, 4, (0, 0), x + dx, y + dy, 115, 115, angle)
             return
-        draw_frame(sheet, 1, 2, (0, 0), x, y, 220, 220, pi / 3)
+        draw_frame(sheet, 1, 2, (0, 0), x + dx, y + dy, 220, 220, angle)
         for dx, dy in ((-117, 0), (117, 0), (0, -108)):
             draw_frame(sheet, 1, 2, (0, 1), x + dx, y + dy, 142, 142)
 
