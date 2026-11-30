@@ -17,3 +17,11 @@ class GameOverScene:
 
     def __init__(self, started, pose, score):
         self.started, self.pose, self.score = started, pose, score
+
+    def phase(self, now):
+        elapsed = now - self.started
+        if elapsed < self.ROTATE_END:
+            return 'rotate'
+        if elapsed < self.STAMP_START:
+            return 'broken'
+        return 'stamp' if elapsed < self.READY_START else 'ready'
