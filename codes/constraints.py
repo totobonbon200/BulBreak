@@ -20,8 +20,9 @@ def draw_notice_title(font, title):
 
 class ConstraintNotice:
     DURATION = 1.0
+    # OSM은 디버그 메뉴에서만 선택하도록 일반 추첨에서 제외한다.
     OPTIONS = {'maze_mode': ('maze_cross', CAT_CONSTRAINT, 'maze_darkness', 'maze_bomber',
-                             'scene_rotation', 'reverse', 'maze_osm', 'maze_shy_exit',
+                             'scene_rotation', 'reverse', 'maze_shy_exit',
                              'maze_demanding_exit', 'maze_tetris', 'rest'),
                'battle_mode': ('battle_placeholder', 'battle_rhythm', CAT_CONSTRAINT,
                                'battle_building', 'battle_hidden_enemy', 'scene_rotation',
