@@ -8,6 +8,7 @@ from copy import copy
 from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.hud import draw_hud, info_text
+from codes.gameover_scene import draw_crack
 from codes.menu_modes import GameOverMenu
 from codes.rest_animation import RestAnimation
 from codes.scene_rotation import SceneRotation
@@ -271,3 +272,7 @@ class GameFramework:
             # 왼쪽 체력 표시와 오른쪽 패널 사이에 누적 돌파 수를 표시한다.
             mode = self.modes[self.state]
             info_text(mode.assets.notice_font, 326, 550, f'돌파 {mode.score}')
+            if self.damage_at is not None:
+                elapsed = now - self.damage_at
+                if 0 <= elapsed < .2:
+                    draw_crack(mode.assets.maze_sheet, .2 - elapsed)
