@@ -36,6 +36,7 @@ class ShyExit:
 
 class DemandingExit:
     # 방향으로 움직였다 돌아온 뒤 실패 시 구타를 재생한다.
+    TRIALS_PER_EXIT = 6
     NUDGE_SECONDS = .3
     PUNCH_SECONDS = 1.5
     ARROWS = {(-1, 0): '↑', (1, 0): '↓', (0, -1): '←', (0, 1): '→'}
@@ -44,6 +45,7 @@ class DemandingExit:
         self.direction = None
         self.pressed = None
         self.started = 0.0
+        self.trials = 0  # 출구에서 연출까지 마친 방향 입력만 센다.
 
     def after_step(self, result):
         if result == 'exit':
@@ -63,8 +65,14 @@ class DemandingExit:
     def finish_if_ready(self, mode, now):
         failed = self.pressed != self.direction
         duration = self.NUDGE_SECONDS + (self.PUNCH_SECONDS if failed else 0)
-        if now >= self.started + duration:
+        if now < self.started + duration:
+            return
+        self.trials += 1
+        self.pressed = None
+        if self.trials == self.TRIALS_PER_EXIT:
             mode.complete_maze()
+        else:
+            self.direction = choice(tuple(self.ARROWS))
 
     def draw_body(self, assets, x, y):
         sheet = getattr(assets, 'maze_gumjjok', None)
