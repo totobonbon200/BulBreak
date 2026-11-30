@@ -67,6 +67,7 @@ class BattleMode:
             self.CLEAR_ATTACKS = self.explosion.TARGET
         self.successes = 0
         self.next_attack_direction = 'left'
+        self.first_direction_pending = True  # 눈치백단에서도 첫 입력 전에는 화살표를 보여 준다.
         self.failure_started = None
         self.horizontal_attack_parry = False
         self.cleared = False
@@ -147,6 +148,7 @@ class BattleMode:
             return
         if self.cleared:
             return
+        self.first_direction_pending = False
         if self.explosion is not None:
             # 공통 키 반복 필터를 통과한 오른쪽 입력만 타격으로 센다.
             self.now = get_time()
@@ -372,7 +374,7 @@ class BattleMode:
         column = 0 if self.next_attack_direction == 'left' else 1
         # 다음 공격 방향과 같은 쪽에 주인공과 간격을 두고 표시한다.
         arrow_x = player_x + (-101 if column == 0 else 101)
-        if self.rhythm is None and not self.hidden_enemy:
+        if self.rhythm is None and (not self.hidden_enemy or self.first_direction_pending):
             draw_frame(arrow_sheet, 1, 4, (0, column), arrow_x, player_y, 65, arrow_height)
         if (self.failure_started is not None
                 and 0 <= self.now - self.failure_started < self.FAILURE_EFFECT_SECONDS):
