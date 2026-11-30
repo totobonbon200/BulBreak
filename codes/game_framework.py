@@ -154,7 +154,8 @@ class GameFramework:
     def _draw_rest(self, now):
         mode = self.modes[self.state]
         draw_hud(mode.assets, self._current_rules(), now, getattr(mode, 'completed', 0), timer_paused=True)
-        self.rest_animation.draw(mode.assets, now)
+        if not self.game_over_active:
+            self.rest_animation.draw(mode.assets, now)
         info_text(mode.assets.notice_font, 276, 93, '휴식')
         info_text(mode.assets.font, 256, 62, f'{max(0, self.rest_until - now):.1f}초 남음')
 
