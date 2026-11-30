@@ -67,7 +67,7 @@ class ConstraintNotice:
                 'maze_bomber': f'{BomberRound.FUSE_SECONDS:g}초 뒤 십자 폭탄 {BomberRound.BOMB_COUNT}개의 범위를 피하세요',
                 'maze_osm': '박자에 맞춰 방향키 · 24노트 중 18개 성공 시 클리어',
                 'maze_shy_exit': '가까이 가면 출구가 다른 통로로 한 번 이동',
-                'maze_demanding_exit': '출구에서 표시된 방향키를 입력',
+                'maze_demanding_exit': '중앙에서 방향키 판정 6회',
                 'maze_tetris': '제한시간의 절반 동안 블록 네 개 배치',
                 'rest': '키를 누르지 마세요 · 첫 입력에만 체력 1 감소',
                 'battle_placeholder': '추가 효과 없음',
@@ -98,7 +98,7 @@ class ConstraintNotice:
         else:
             return
         hints = {'maze_shy_exit': '가까이 가면 출구가 한 번 이동',
-                 'maze_demanding_exit': '출구가 요구하는 방향키를 입력',
+                 'maze_demanding_exit': '중앙에서 표시된 방향키 6회',
                  'maze_tetris': '제한시간 절반 동안 블록 네 개 배치',
                  'rest': '첫 입력에만 체력 1 감소'}
         info_text(assets.font, 205, 248, hints[self.selected])
