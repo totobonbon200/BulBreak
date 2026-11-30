@@ -321,6 +321,9 @@ class BattleMode:
         size = self.building.PLAYER_SIZE
         return self.building.CENTER_X, self.building.feet + size / 2, size
 
+    def game_over_pose(self):
+        return self.player_sprite(*self.player_position())
+
     def player_sprite(self, x, y, size):
         # 일반 전투와 건물부수기가 같은 주인공 애니메이션을 그린다.
         attacking = self.visual_state in ('attack', 'parry')
