@@ -113,7 +113,6 @@ class DemandingExit:
         info_text(mode.assets.font, 280, 120, f'{self.trials}/{self.TRIALS_PER_EXIT}')
 
     def draw_punch(self, assets, elapsed):
-        # 다섯 번의 펀치가 화면 위에서 내려와 서로 다른 위치를 친다.
         beat = elapsed / (self.PUNCH_SECONDS / 5)
         x = (290, 505, 175, 400, 315)[int(beat) % 5]
         y = 660 - 345 * sin(pi * (beat % 1))
