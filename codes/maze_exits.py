@@ -93,6 +93,7 @@ class DemandingExit:
             punch.composite_draw(pi, '', x, y, 245, 326)
         else:
             draw_frame(assets.effect_attack_sheet, 1, 4, (0, 3), x, y, 210, 210)
+
     def draw(self, mode):
         if self.direction is None:
             return
