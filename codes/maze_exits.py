@@ -64,6 +64,14 @@ class DemandingExit:
         else:
             mode.framework.constraint_damage = None  # 실패로 통과하면 돌파 점수는 주지 않는다.
 
+    def countdown_elapsed(self, rules, now):
+        # 프레임과 오답 연출 구간이 겹치는 시간의 3분의 1만 차감한다.
+        if self.pressed == self.direction:
+            return 0.0
+        start = self.started + 2 * rules.animation_frame_seconds
+        overlap = min(now, start + self.PUNCH_SECONDS) - max(rules.last_update, start)
+        return max(0.0, overlap) / 3
+
     def finish_if_ready(self, mode, now):
         failed = self.pressed != self.direction
         duration = 2 * mode.player.rules.animation_frame_seconds + (self.PUNCH_SECONDS if failed else 0)
