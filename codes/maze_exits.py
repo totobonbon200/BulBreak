@@ -55,7 +55,11 @@ class DemandingExit:
     def handle_direction(self, mode, direction):
         if self.pressed is not None:
             return
-        self.pressed, self.started = direction, mode.framework.clock()
+        now = mode.framework.clock()
+        mode.player.rules.record_action(now)  # 입력 대기 중에는 공통 타이머를 회복한다.
+        if mode.is_game_over:
+            return
+        self.pressed, self.started = direction, now
         if direction == self.direction:
             play_go_sound(mode.assets)
         else:
