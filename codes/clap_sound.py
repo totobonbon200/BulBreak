@@ -23,6 +23,16 @@ def play_go_sound(assets):
         sound.play()
 
 
+def load_optional_audio(path, volume, loader=load_wav):
+    # 추가 음원이 없거나 오디오를 열 수 없어도 게임은 계속 진행한다.
+    try:
+        sound = loader(str(path)) if path.is_file() else None
+    except IOError:
+        return None
+    if sound is not None:
+        sound.set_volume(volume)
+    return sound
+
 def load_clap():
     # rhythm_hell의 세 번 겹친 잡음과 짧은 감쇠를 PCM으로 만든다.
     rate = 44100
