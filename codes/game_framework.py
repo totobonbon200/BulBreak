@@ -261,9 +261,12 @@ class GameFramework:
             self.modes[self.state].draw()
             return  # 튜토리얼이 강조 표시와 고양이 연출을 직접 그린다.
         now = self.clock()
-        cats = self._active_cat_effect(now)
+        if self.game_over_active:
+            self.note_game_over(now)
+        scene_now = self.game_over_scene.started if self.game_over_scene is not None else now
+        cats = self._active_cat_effect(scene_now)
         if cats is not None:
-            cats.draw_background(now)
+            cats.draw_background(scene_now)
         draw_mode = self.modes[self.state].draw
         if self.rest_until is not None:
             self._draw_rest(now)
@@ -272,7 +275,7 @@ class GameFramework:
         else:
             draw_mode()
         if cats is not None:
-            cats.draw_cats(now)
+            cats.draw_cats(scene_now)
         if self.notice.pending is not None:
             assets = self.modes[self.state].assets
             self.notice.draw(assets.notice_font, assets)
