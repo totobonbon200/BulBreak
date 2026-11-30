@@ -121,7 +121,7 @@ class ConstraintNotice:
                 'maze_shy_exit': '[미로] 부끄러운 출구',
                 'maze_demanding_exit': '[미로] 금쪽이 출구',
                 'maze_tetris': '[미로] 테트리스',
-                'rest': '[미로/전투] 휴식',
+                'rest': '[미로/전투] 휴식(강제)',
                 'battle_building': '[전투] 건물부수기',
                 'battle_explosion': '[전투] 터질듯한 과제???',
                 'battle_hidden_enemy': '[전투] 눈치백단',
