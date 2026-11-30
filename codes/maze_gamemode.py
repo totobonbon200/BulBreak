@@ -183,9 +183,12 @@ class MazeMode:
                 play_go_sound(self.assets)
                 self.complete_maze()
                 return
-        if self.bomber is not None or (self.demanding_exit is not None
-                                       and self.demanding_exit.attacking(now)):
-            self.player.rules.last_update = now  # 폭탄 판정과 피격 연출 중에는 타이머를 멈춘다.
+        if self.demanding_exit is not None and self.demanding_exit.pressed is not None:
+            self.player.rules.last_update = now
+            self.demanding_exit.finish_if_ready(self, now)
+            return
+        if self.bomber is not None:
+            self.player.rules.last_update = now  # 폭탄 판정 중에는 타이머를 멈춘다.
         self.player.update(now)
         if self.bomber is not None and self.player.is_playing and now >= self.bomber.deadline:
             self.resolve_bomber(now)
