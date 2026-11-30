@@ -63,7 +63,7 @@ class MazeMode:
         self.shy_exit = ShyExit() if 'maze_shy_exit' in active else None
         self.demanding_exit = None
         if 'maze_demanding_exit' in active:
-            maze = CrossMaze()  # 에서 첫 방향을 바로 고른다.
+            maze = CrossMaze()  # 출구가 코앞에!와 같은 중앙 배치에서 첫 방향을 고른다.
             self.demanding_exit = DemandingExit()
             self.demanding_exit.set_direction(maze)
             return maze
