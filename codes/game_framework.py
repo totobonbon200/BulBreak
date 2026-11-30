@@ -88,7 +88,6 @@ class GameFramework:
 
     def _enter(self):
         self.game_over_menu.enter(False)
-        self.game_over_since = None
         self.game_over_scene = None
         self.damage_at = None
         self.rest_until = None
@@ -175,7 +174,6 @@ class GameFramework:
         self._start_rest()
         self._start_constraint_score()
         self.game_over_menu.enter(False)
-        self.game_over_since = None
         self.game_over_scene = None
         self.damage_at = None
 
@@ -189,7 +187,6 @@ class GameFramework:
             self.damage_snapshot = rules, rules.damage_count
         if self.running and self.game_over_scene is None and self.game_over_active:
             now = self.clock() if now is None else now
-            self.game_over_since = now
             mode = self.modes[self.state]
             self.game_over_scene = GameOverScene(now, mode.game_over_pose(), mode.score)
 
