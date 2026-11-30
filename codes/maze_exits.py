@@ -37,7 +37,6 @@ class ShyExit:
 class DemandingExit:
     # 방향으로 움직였다 돌아온 뒤 실패 시 구타를 재생한다.
     TRIALS_PER_EXIT = 6
-    NUDGE_SECONDS = .3
     PUNCH_SECONDS = 1.5
     ARROWS = {(-1, 0): '↑', (1, 0): '↓', (0, -1): '←', (0, 1): '→'}
 
@@ -67,7 +66,7 @@ class DemandingExit:
 
     def finish_if_ready(self, mode, now):
         failed = self.pressed != self.direction
-        duration = self.NUDGE_SECONDS + (self.PUNCH_SECONDS if failed else 0)
+        duration = 2 * mode.player.rules.animation_frame_seconds + (self.PUNCH_SECONDS if failed else 0)
         if now < self.started + duration:
             return
         self.trials += 1
@@ -90,7 +89,8 @@ class DemandingExit:
     def draw_trial(self, mode):
         panel(100, 100, 500, 500, dark=True)
         row, col = self.pressed or (0, 0)
-        progress = min(1.0, max(0.0, (mode.now - self.started) / self.NUDGE_SECONDS))
+        nudge_seconds = 2 * mode.player.rules.animation_frame_seconds
+        progress = min(1.0, max(0.0, (mode.now - self.started) / nudge_seconds))
         offset = 33 * sin(pi * progress)
         self.draw_body(mode.assets, 300 + col * offset, 300 - row * offset)
         info_text(mode.assets.notice_font, 289, 426, self.ARROWS[self.direction])
@@ -111,6 +111,6 @@ class DemandingExit:
         if self.direction is None:
             return
         self.draw_trial(mode)
-        elapsed = mode.now - self.started - self.NUDGE_SECONDS
+        elapsed = mode.now - self.started - 2 * mode.player.rules.animation_frame_seconds
         if self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.PUNCH_SECONDS:
             self.draw_punch(mode.assets, elapsed)
