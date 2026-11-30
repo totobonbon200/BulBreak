@@ -90,6 +90,7 @@ class DemandingExit:
         offset = 33 * sin(pi * progress)
         self.draw_body(mode.assets, 300 + col * offset, 300 - row * offset)
         info_text(mode.assets.notice_font, 289, 426, self.ARROWS[self.direction])
+        info_text(mode.assets.font, 280, 120, f'{self.trials}/{self.TRIALS_PER_EXIT}')
 
     def draw_punch(self, assets, elapsed):
         # 다섯 번의 펀치가 화면 위에서 내려와 서로 다른 위치를 친다.
