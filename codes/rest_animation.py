@@ -30,6 +30,13 @@ class RestAnimation:
             return True  # 종료 직전의 첫 피격도 그림이 바뀐 뒤 전환한다.
         return bool(self.punches) and now < self.punches[-1][0] + self.PUNCH_SECONDS
 
+    def game_over_pose(self, assets):
+        # 첫 펀치가 내려오기 전 표시 중이던 휴식 캐릭터를 사용한다.
+        character = getattr(assets, 'rest_images', {}).get('character_rest')
+        if character is not None:
+            return character, 1, 1, (0, 0), 300, 236, 232, 0.0, ''
+        return assets.character_sheet, 4, 4, (3, 0), 300, 236, 232, 0.0, ''
+
     def draw(self, assets, now):
         images = getattr(assets, 'rest_images', {})
         broken = self.broken_at is not None and now >= self.broken_at
