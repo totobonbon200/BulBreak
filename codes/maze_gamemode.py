@@ -1,5 +1,6 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md의 최신 기준을 확인한다.
 """미로 모드의 입력, 진행, 표시를 연결한다."""
+from math import pi
 from pico2d import *
 
 from codes.maze import Maze
@@ -33,7 +34,10 @@ class MazeMode:
         self.rest_enabled = isinstance(getattr(notice, 'active', None), set) and 'rest' in notice.active
         self.darkness = notice is not None and isinstance(notice.active, set) and 'maze_darkness' in notice.active
         self.maze = self.build_maze(now)
-        self.player = Character(self.maze.entrance, now)
+        active = getattr(notice, 'active', None)
+        # 리버스에서는 주인공만 뒤집힌 모습으로 표시한다.
+        rotation = pi if isinstance(active, set) and 'reverse' in active else 0.0
+        self.player = Character(self.maze.entrance, now, rotation=rotation)
         self.player.rules.enter_maze(now, idle_limit=self.maze_idle_limit)
         self.now = now
         self.message = '방향키: 이동 / 벽은 두 번 공격'
