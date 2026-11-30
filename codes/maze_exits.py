@@ -112,16 +112,6 @@ class DemandingExit:
         info_text(mode.assets.notice_font, 289, 426, self.ARROWS[self.direction])
         info_text(mode.assets.font, 280, 120, f'{self.trials}/{self.TRIALS_PER_EXIT}')
 
-    def draw_punch(self, assets, elapsed):
-        beat = elapsed / (self.PUNCH_SECONDS / 5)
-        x = (290, 505, 175, 400, 315)[int(beat) % 5]
-        y = 660 - 345 * sin(pi * (beat % 1))
-        punch = getattr(assets, 'rest_images', {}).get('punch')
-        if punch is not None:
-            punch.composite_draw(pi, '', x, y, 245, 326)
-        else:
-            draw_frame(assets.effect_attack_sheet, 1, 4, (0, 3), x, y, 210, 210)
-
     def draw(self, mode):
         if self.direction is None:
             return
