@@ -36,6 +36,9 @@ class Assets:
             path = root / 'resources' / f'{name}.png'
             if path.is_file():
                 self.rest_images[name] = load_image(str(path))
+        # 금쪽이 출구에서 몸체와 손을 같은 시트에서 읽는다.
+        gumjjok = root / 'resources/maze_gumjjok.png'
+        self.maze_gumjjok = load_image(str(gumjjok)) if gumjjok.is_file() else None
         self.explosion_sound = load_explosion()
         # 디버그에서 사용할 기본 OSM 음악을 준비한다.
         self.osm_music = load_osm_music(OsmMode.TICK, OsmMode.TICKS)
