@@ -126,7 +126,9 @@ class DemandingExit:
     def draw(self, mode):
         if self.direction is None:
             return
-        self.draw_trial(mode)
-        elapsed = mode.now - self.started - 2 * mode.player.rules.animation_frame_seconds
-        if self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.PUNCH_SECONDS:
-            self.draw_punch(mode.assets, elapsed)
+        elapsed = mode.now - (self.started + 2 * mode.player.rules.animation_frame_seconds)
+        shaking = self.pressed is not None and self.pressed != self.direction and 0 <= elapsed < self.PUNCH_SECONDS
+        self.draw_trial(mode, elapsed if shaking else None)
+        if shaking:
+            draw_rectangle(0, 0, get_canvas_width() - 1, get_canvas_height() - 1,
+                           220, 24, 35, 46, filled=True)
