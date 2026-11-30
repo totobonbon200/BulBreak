@@ -190,6 +190,7 @@ class GameFramework:
             previous, count = self.damage_snapshot
             if rules is previous and rules.damage_count != count:
                 self.damage_at = self.clock() if now is None else now
+                play_effect(self.modes[self.state].assets, 'glass')
             self.damage_snapshot = rules, rules.damage_count
         if self.running and self.game_over_scene is None and self.game_over_active:
             now = self.clock() if now is None else now
