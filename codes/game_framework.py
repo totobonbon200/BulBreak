@@ -269,7 +269,7 @@ class GameFramework:
             cats.draw_background(scene_now)
         draw_mode = self.modes[self.state].draw
         if self.rest_until is not None:
-            self._draw_rest(now)
+            self._draw_rest(scene_now)
         elif self.rotation is not None and self.notice.pending is None and not self.game_over_active:
             self.rotation.draw(now, draw_mode)
         else:
