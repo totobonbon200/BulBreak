@@ -175,7 +175,7 @@ class BattleMode:
                 self.rhythm.imperfect = True
                 self.message = '박자 실패 · 패턴 종료 시 판정'
                 return
-            self.rules.health = max(0, self.rules.health - self.rhythm.take_damage())
+            self.apply_rhythm_damage(self.rhythm.take_damage())
         else:
             self.rules.record_action(self.now)
         if self.is_game_over:
@@ -387,14 +387,18 @@ class BattleMode:
         if not self.is_game_over and self.rhythm.take_next_pattern_cue(now):
             play_go_sound(self.assets)
 
+    def apply_rhythm_damage(self, damage):
+        if damage:
+            self.framework.constraint_damage = None  # 무적 중에도 패턴 실패는 점수에서 제외한다.
+            self.rules.health = max(0, self.rules.health - damage)
+
     def update_rhythm(self, now):
         # 패턴별 피해를 반영하고 일반 게임오버 시계를 고정한다.
         self.rules.last_update = now
         if self.countdown is not None and now < self.countdown.end:
             self.countdown.play_go(now, getattr(self.assets, 'go_sound', None))
             return
-        damage = self.rhythm.advance(now)
-        self.rules.health = max(0, self.rules.health - damage)
+        self.apply_rhythm_damage(self.rhythm.advance(now))
         if self.rhythm.index == len(self.rhythm.hits):
             self.finish_if_cleared()  # 마지막 박자를 놓쳐도 패턴 종료 때 확인한다.
             if self.cleared:
