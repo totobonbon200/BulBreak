@@ -332,6 +332,8 @@ class BattleMode:
                 x, y, size, self.failure_rotation(), '')
 
     def draw_player(self, x, y, size):
+        if self.is_game_over:
+            return  # 공용 결과 연출이 저장한 전투 자세를 그린다.
         sheet, rows, columns, frame, x, y, size, rotation, flip = self.player_sprite(x, y, size)
         draw_frame(sheet, rows, columns, frame, x, y, size, size, rotation, flip)
 
