@@ -39,6 +39,9 @@ class Assets:
             'switch': load_optional_audio(audio / 'Transition/transition_switch.wav', 40),
             'arcade': load_optional_audio(audio / 'Transition/transition_arcade_B.wav', 42),
         }
+        # 새 버전을 우선 사용하고 없으면 기존 루프를 사용한다.
+        self.play_music = (load_optional_audio(audio / 'EDM/BulBreak_loop_v2.wav', 27, load_music)
+                           or load_optional_audio(audio / 'EDM/bulbreak_loop.wav', 27, load_music))
         # 휴식 그림은 제공된 PNG가 있을 때 불러온다.
         self.rest_images = {}
         for name in ('character_rest', 'character_broken', 'punch'):
