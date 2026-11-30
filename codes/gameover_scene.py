@@ -14,7 +14,8 @@ def draw_crack(sheet, opacity):
 class GameOverScene:
     # 이동, 파괴 결과, 스티커, 선택지 표시의 경계를 초 단위로 관리한다.
     ROTATE_END, STAMP_START, READY_START = 1.0, 1.3, 2.0
-    POSITION = (140, 189.5)  # 232×139의 하단을 기존 휴식 파괴 이미지의 y=120에 맞춘다.
+    BROKEN_WIDTH, BROKEN_HEIGHT, BROKEN_BOTTOM = 232, round(232 * .6), 120
+    POSITION = (140, BROKEN_BOTTOM + BROKEN_HEIGHT / 2)
 
     def __init__(self, started, pose, score):
         self.started, self.pose, self.score = started, pose, score
@@ -40,11 +41,13 @@ class GameOverScene:
 
     def draw_broken(self, assets):
         x, y = self.POSITION
+        # 기존 휴식 파괴 이미지의 가로 크기와 하단을 유지한다.
+        size = self.BROKEN_WIDTH, self.BROKEN_HEIGHT
         broken = getattr(assets, 'rest_images', {}).get('character_broken')
         if broken is None:
-            draw_frame(assets.character_sheet, 4, 4, (0, 3), x, y, 232, 139)
+            draw_frame(assets.character_sheet, 4, 4, (0, 3), x, y, *size)
         else:
-            broken.draw(x, y, 232, 139)
+            broken.draw(x, y, *size)
         assets.notice_font.draw(260, y, f'돌파 {self.score}', (255, 255, 255))
 
     def stamp_column(self, attached_for):
