@@ -218,15 +218,15 @@ class MazeMode:
         if self.bomber is not None and self.player.is_playing:
             self.bomber.draw(self.maze, self.assets, self.now)
         # 게임오버 캐릭터는 공용 결과 연출에서 한 번만 그린다.
-        if not self.is_game_over and (self.demanding_exit is None or not self.demanding_exit.attacking(self.now)):
+        if not self.is_game_over:
             self.player.draw(self.assets.character_sheet, self.maze, self.now)
-        if not self.is_game_over and self.demanding_exit is not None:
-            self.demanding_exit.draw(self)
         if self.darkness:
             draw_darkness(*self.maze.center(self.player.position), self.maze.cell_size * 1.5)
             draw_exit_hint(sheet, self.maze, self.player.position)
         framework = getattr(self, 'framework', None)
         paused = (self.bomber is not None or self.is_game_over
-                  or (self.demanding_exit is not None and self.demanding_exit.attacking(self.now))
+                  or (self.demanding_exit is not None and self.demanding_exit.pressed is not None)
                   or getattr(framework, 'timer_paused', False) is True)
         draw_hud(self.assets, self.player.rules, self.now, self.completed, timer_paused=paused)
+        if not self.is_game_over and self.demanding_exit is not None:
+            self.demanding_exit.draw(self)
