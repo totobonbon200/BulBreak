@@ -387,13 +387,6 @@ class BattleMode:
             frame = self.countdown.frame(self.now)
             if frame is not None:
                 draw_countdown_text(self.assets.timeout_font, *frame)
-        if self.is_game_over:
-            sheet = self.assets.maze_sheet
-            sheet.opacify(0.5)
-            try:
-                draw_frame(sheet, 2, 4, (0, 3), 400, 300, 800, 600)
-            finally:
-                sheet.opacify(1.0)
 
     def play_pattern_cue(self, now):
         if not self.is_game_over and self.rhythm.take_next_pattern_cue(now):
