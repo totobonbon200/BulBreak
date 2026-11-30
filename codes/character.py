@@ -15,8 +15,9 @@ class Character:
     IDLE_TIMEOUT = 3.0
     WALL_ATTACK_DISTANCE = 0.2
 
-    def __init__(self, position, now=0.0):
+    def __init__(self, position, now=0.0, *, rotation=0.0):
         self.position = position
+        self.rotation = rotation  # 캐릭터 중심을 기준으로 그리는 각도다.
         self.animation_until = 0.0
         self.animation_started = now
         self.attack_direction = (0, 0)
@@ -89,4 +90,4 @@ class Character:
         frame, x, y, size, flip = self.sprite_pose(maze, now)
         width, height = sheet.w // 4, sheet.h // 4
         sheet.clip_composite_draw(frame * width, 3 * height, width, height,
-                                  0, flip, x, y, size, size)
+                                  self.rotation, flip, x, y, size, size)

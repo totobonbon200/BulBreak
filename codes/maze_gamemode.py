@@ -218,7 +218,7 @@ class MazeMode:
 
     def game_over_pose(self):
         frame, x, y, size, flip = self.player.sprite_pose(self.maze, self.now)
-        return self.assets.character_sheet, 4, 4, (0, frame), x, y, size, 0.0, flip
+        return self.assets.character_sheet, 4, 4, (0, frame), x, y, size, self.player.rotation, flip
 
     def draw(self):
         if self.osm is not None:
