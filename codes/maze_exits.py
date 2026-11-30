@@ -53,6 +53,11 @@ class DemandingExit:
             return 'moved'
         return result
 
+    def set_direction(self, maze):
+        # 중앙 칸에서 열린 출구까지의 방향을 화면에 표시한다.
+        row, column = maze.entrance
+        self.direction = maze.exit[0] - row, maze.exit[1] - column
+
     def handle_direction(self, mode, direction):
         if self.pressed is not None:
             return
