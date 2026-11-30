@@ -184,7 +184,7 @@ class GameFramework:
         if self.state in self.TIMED_MODES:
             rules = self._current_rules()
             previous, count = self.damage_snapshot
-            if rules is previous and rules.damage_count > count:
+            if rules is previous and rules.damage_count != count:
                 self.damage_at = self.clock() if now is None else now
             self.damage_snapshot = rules, rules.damage_count
         if self.running and self.game_over_scene is None and self.game_over_active:
