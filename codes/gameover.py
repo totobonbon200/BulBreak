@@ -45,10 +45,11 @@ class GameOverRules:
         """미로와 같은 기본 0.15초 간격을 최대 타이머에 비례 조정한다."""
         return min(0.15, max(0.075, 0.075 + (self.max_idle_time - 1.0) * 0.0375))
 
-    def update(self, now):
+    def update(self, now, *, countdown_seconds=None):
         elapsed = max(0.0, now - self.last_update)
         self.last_update = now
-        self.remaining -= elapsed
+        # 제약별 연출은 프레임 중 타이머를 차감할 구간만 넘길 수 있다.
+        self.remaining -= elapsed if countdown_seconds is None else countdown_seconds
         while self.remaining <= 0 and self.health > 0:
             self.health -= 1
             self.remaining += self.max_idle_time
