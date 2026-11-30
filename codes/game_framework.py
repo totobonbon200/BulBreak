@@ -199,7 +199,7 @@ class GameFramework:
         if self.game_over_active:
             now = self.clock()
             self.note_game_over(now)
-            if now >= self.game_over_since + .5:
+            if self.game_over_scene.phase(now) == 'ready':
                 self.game_over_menu.handle_event(event)
             return
         if self.rest_until is not None:
