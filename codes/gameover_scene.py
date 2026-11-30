@@ -36,6 +36,14 @@ class GameOverScene:
             broken.draw(x, y, 232, 139)
         assets.notice_font.draw(260, y, f'돌파 {self.score}', (255, 255, 255))
 
+    def stamp_column(self, attached_for):
+        # 부착 뒤 최상위 등급만 3열과 4열을 번갈아 표시한다.
+        if self.score <= 10:
+            return 0
+        if self.score <= 29:
+            return 1
+        return 2 + int(max(0, attached_for) / .15) % 2
+
     def phase(self, now):
         elapsed = now - self.started
         if elapsed < self.ROTATE_END:
