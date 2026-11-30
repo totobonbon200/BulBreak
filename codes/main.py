@@ -101,7 +101,7 @@ def main():
     for mode in modes.values():
         mode.framework = framework
     music = getattr(assets, 'play_music', None)
-    music_playing = False
+    playing_music = None
     was_rest_silent = False
     while framework.running:
         framework.update(get_time())
@@ -123,9 +123,10 @@ def main():
         was_rest_silent = rest_silent
         play_music = (not rest_silent and framework.running and framework.current_mode in framework.TIMED_MODES
                       and not framework.game_over_active and getattr(mode, 'rhythm', None) is None)
-        if music is not None and play_music != music_playing:
-            (music.repeat_play if play_music else music.stop)()
-            music_playing = play_music
+        next_music = music if play_music else None
+        if next_music is not playing_music:
+            (next_music.repeat_play if next_music is not None else playing_music.stop)()
+            playing_music = next_music
         if not framework.running:
             break
         clear_canvas()
