@@ -239,8 +239,9 @@ class GameFramework:
             return  # 안내 중에는 일반 타이머와 적 큐를 진행하지 않는다.
         if self.game_over_active:
             self.note_game_over(now)
-            self.game_over_menu.update(now)
-            return  # 게임오버 중에는 메뉴의 선택 전환만 진행한다.
+            if self.game_over_scene.phase(now) == 'ready':
+                self.game_over_menu.update(now)
+            return  # 게임오버 이후에는 플레이 타이머와 제약을 진행하지 않는다.
         if self.rest_until is not None:
             self._update_rest(now)
         else:
