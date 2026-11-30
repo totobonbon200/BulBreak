@@ -1,0 +1,10 @@
+# 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md의 최신 기준을 확인한다.
+"""미로와 전투가 공유하는 파괴 이미지와 게임오버 결과 연출."""
+from codes.animation import draw_frame
+
+def draw_crack(sheet, opacity):
+    sheet.opacify(opacity)
+    try:
+        draw_frame(sheet, 2, 4, (0, 3), 400, 300, 800, 600)
+    finally:
+        sheet.opacify(1.0)  # 이후 미로 타일에 투명도가 남지 않게 한다.
