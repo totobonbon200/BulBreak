@@ -105,10 +105,10 @@ class GameFramework:
         self.visited.add(self.state)
 
     def _start_play_tracking(self):
-        timed = self.state in self.TIMED_MODES
-        self.damage_snapshot = (self._current_rules(), self._current_rules().damage_count) if timed else (None, 0)
-        active = timed and self.notice.active
-        self.constraint_damage = self._current_rules().damage_count if active else None
+        rules = self._current_rules() if self.state in self.TIMED_MODES else None
+        damage_count = rules.damage_count if rules is not None else 0
+        self.damage_snapshot = rules, damage_count
+        self.constraint_damage = damage_count if rules is not None and self.notice.active else None
 
     def award_constraint_score(self, mode):
         # 기존 전환 결과의 무피해 기준을 사용하고 같은 제약은 한 번만 센다.
