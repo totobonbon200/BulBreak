@@ -88,6 +88,7 @@ class GameFramework:
     def _enter(self):
         self.game_over_menu.enter(False)
         self.game_over_since = None
+        self.damage_at = None
         self.rest_until = None
         self._start_rotation()
         if self.state == 'quit_mode':
@@ -173,9 +174,16 @@ class GameFramework:
         self._start_constraint_score()
         self.game_over_menu.enter(False)
         self.game_over_since = None
+        self.damage_at = None
 
     def note_game_over(self, now=None):
-        # 발생한 첫 순간만 기록해 입력 대기 시간이 연장되지 않게 한다.
+        # 실제 피해가 들어온 프레임에만 페이드 시작 시각을 갱신한다.
+        if self.state in self.TIMED_MODES:
+            rules = self._current_rules()
+            previous, count = self.damage_snapshot
+            if rules is previous and rules.damage_count > count:
+                self.damage_at = self.clock() if now is None else now
+            self.damage_snapshot = rules, rules.damage_count
         if self.running and self.game_over_since is None and self.game_over_active:
             self.game_over_since = self.clock() if now is None else now
 
