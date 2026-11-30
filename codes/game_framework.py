@@ -282,7 +282,6 @@ class GameFramework:
             self.notice.draw(assets.notice_font, assets)
             self.notice.draw_result(assets, now)
         if self.game_over_active:
-            self.note_game_over(now)
             self.game_over_scene.draw(self.modes[self.state].assets, now)
             if self.game_over_scene.phase(now) == 'ready':
                 self.game_over_menu.draw()
