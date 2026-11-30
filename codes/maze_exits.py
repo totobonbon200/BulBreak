@@ -3,6 +3,8 @@
 from math import pi, sin
 from random import choice
 
+from pico2d import draw_rectangle, get_canvas_width, get_canvas_height
+
 from codes.animation import draw_frame
 from codes.clap_sound import play_go_sound
 from codes.hud import info_text, panel
@@ -100,13 +102,13 @@ class DemandingExit:
         for dx, dy in ((-117, 0), (117, 0), (0, -108)):
             draw_frame(sheet, 1, 2, (0, 1), x + dx, y + dy, 142, 142)
 
-    def draw_trial(self, mode):
+    def draw_trial(self, mode, shake_time=None):
         panel(100, 100, 500, 500, dark=True)
         row, col = self.pressed or (0, 0)
         nudge_seconds = 2 * mode.player.rules.animation_frame_seconds
         progress = min(1.0, max(0.0, (mode.now - self.started) / nudge_seconds))
         offset = 33 * sin(pi * progress)
-        self.draw_body(mode.assets, 300 + col * offset, 300 - row * offset)
+        self.draw_body(mode.assets, 300 + col * offset, 300 - row * offset, shake_time)
         info_text(mode.assets.notice_font, 289, 426, self.ARROWS[self.direction])
         info_text(mode.assets.font, 280, 120, f'{self.trials}/{self.TRIALS_PER_EXIT}')
 
