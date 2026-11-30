@@ -7,6 +7,7 @@ import random
 class GameOverRules:
     MAX_IDLE_TIME = 3.0
     ACTION_BONUS = 1.0
+    EXIT_ACTION_BONUS = 0.5
     MAZE_LIMIT = 3.0
     invincible = False
     damage_count = 0
@@ -56,10 +57,10 @@ class GameOverRules:
 
     def record_action(self, now, *, recover=False):
         self.update(now)
-        # 전투와 방향 선택형 출구 제약에 같은 입력 회복을 적용한다.
+        # 방향 선택형 출구는 전투보다 입력당 적은 시간을 회복한다.
         if (self.mode == 'battle' or recover) and not self.is_over:
-            self.remaining = min(self.max_idle_time,
-                                 self.remaining + self.ACTION_BONUS)
+            bonus = self.ACTION_BONUS if self.mode == 'battle' else self.EXIT_ACTION_BONUS
+            self.remaining = min(self.max_idle_time, self.remaining + bonus)
 
     def enter_maze(self, now, *, idle_limit=None):
         self.mode = "maze"
