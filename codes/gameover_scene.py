@@ -65,9 +65,8 @@ class GameOverScene:
                    x, 335 + 315 * (1 - flight) ** 2, size, size)
 
     def phase(self, now):
-        elapsed = now - self.started
-        if elapsed < self.ROTATE_END:
+        if now < self.started + self.ROTATE_END:
             return 'rotate'
-        if elapsed < self.STAMP_START:
+        if now < self.started + self.STAMP_START:
             return 'broken'
-        return 'stamp' if elapsed < self.READY_START else 'ready'
+        return 'stamp' if now < self.started + self.READY_START else 'ready'
