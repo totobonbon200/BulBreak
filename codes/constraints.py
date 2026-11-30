@@ -73,7 +73,7 @@ class ConstraintNotice:
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
                 'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
-                'battle_hidden_enemy': '적 준비 표시는 X · 주인공 화살표와 적 체력 숨김',
+                'battle_hidden_enemy': '적 준비 표시는 X · 내 공격 화살표는 첫 입력 전까지 표시',
                 'scene_rotation': '배경 위의 플레이 요소가 계속 회전합니다',
                 'reverse': '위·아래와 왼쪽·오른쪽 방향키가 서로 바뀝니다',
                 CAT_CONSTRAINT: f'{"미로" if mode == "maze_mode" else "전투"} 시야를 가리는 고양이',
