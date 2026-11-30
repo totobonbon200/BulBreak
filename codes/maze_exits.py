@@ -56,7 +56,7 @@ class DemandingExit:
         if self.pressed is not None:
             return
         now = mode.framework.clock()
-        mode.player.rules.record_action(now)  # 입력 대기 중에는 공통 타이머를 회복한다.
+        mode.player.rules.record_action(now)  # 연출에 들어가기 전에 경과한 시간을 반영한다.
         if mode.is_game_over:
             return
         self.pressed, self.started = direction, now
