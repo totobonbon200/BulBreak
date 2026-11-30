@@ -223,11 +223,3 @@ class MazeMode:
                   or (self.demanding_exit is not None and self.demanding_exit.attacking(self.now))
                   or getattr(framework, 'timer_paused', False) is True)
         draw_hud(self.assets, self.player.rules, self.now, self.completed, timer_paused=paused)
-        if not self.player.is_playing:
-            width, height = sheet.w // 4, sheet.h // 2
-            sheet.opacify(0.5)
-            try:
-                sheet.clip_draw(3 * width, height, width, height,
-                                400, 300, 800, 600)
-            finally:
-                sheet.opacify(1.0)
