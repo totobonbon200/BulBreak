@@ -168,6 +168,8 @@ class MazeMode:
             # 미로 타이머를 멈추고, 곡이 끝난 뒤 결과를 잠깐 보여 준다.
             self.osm.update(now)
             if now >= self.osm.started + self.osm.DURATION + .4:
+                if self.osm.hits * 4 < len(self.osm.notes) * 3:
+                    self.framework.constraint_damage = None  # OSM은 체력 대신 채보 성공률로 판정한다.
                 self.osm = None
                 self.complete_maze()
             return
@@ -187,6 +189,7 @@ class MazeMode:
 
     def resolve_bomber(self, now):
         if self.bomber.in_blast(self.player.position):
+            self.framework.constraint_damage = None  # 무적으로 피해를 막아도 폭탄 회피에는 실패했다.
             self.player.rules.health -= 1
             self.player.update(now)
             if not self.player.is_playing:
