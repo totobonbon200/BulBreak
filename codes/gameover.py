@@ -56,8 +56,8 @@ class GameOverRules:
 
     def record_action(self, now):
         self.update(now)
-        # 공통 타이머를 쓰는 미로와 전투 모두 새 방향 입력으로 시간을 회복한다.
-        if not self.is_over:
+        # 미로 입력은 타이머를 갱신하지만 회복은 전투에서만 적용한다.
+        if self.mode == 'battle' and not self.is_over:
             self.remaining = min(self.max_idle_time,
                                  self.remaining + self.ACTION_BONUS)
 

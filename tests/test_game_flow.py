@@ -209,7 +209,7 @@ class GameFlowTests(unittest.TestCase):
         player = Character((0, 0))
         player.update(2.5)
         player.react(2.5, 'blocked')
-        self.assertEqual(player.idle_remaining(2.5), 1.5)
+        self.assertEqual(player.idle_remaining(2.5), 0.5)
         player.enter_maze((1, 1), 100)
         self.assertEqual(player.idle_remaining(100), 3)
         player.update(101.5)
@@ -225,12 +225,12 @@ class GameFlowTests(unittest.TestCase):
         rules.enter_maze(100)
         for now in (101, 102, 103):
             rules.record_action(now)
-        self.assertEqual(rules.health, 3)
+        self.assertEqual(rules.health, 2)
         self.assertEqual(rules.max_idle_time, 3)
         rules.enter_battle(103)
         rules.remaining = 0.5
         rules.record_wrong_defense()
-        self.assertEqual((rules.health, rules.remaining), (2, 3))
+        self.assertEqual((rules.health, rules.remaining), (1, 3))
 
     def test_regular_input_preserves_health_and_recovers_time(self):
         rules = GameOverRules(rule=2)
