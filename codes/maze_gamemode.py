@@ -49,8 +49,9 @@ class MazeMode:
         base = GameOverRules.MAZE_LIMIT
         if self.rest_enabled:
             return base  # 휴식 제약은 기존의 고정 진행 시간을 사용한다.
-        # 10점에서 최대 시간이 기본값의 3분의 2에 도달한다.
-        return base - (base / 3) * min(self.score, 10) / 10
+        # 초반에 더 빠르게 줄이고 10점에서 기본값의 절반에 도달한다.
+        remaining = 1 - min(self.score, 10) / 10
+        return base * (1 + remaining ** 2) / 2
 
     def build_maze(self, now, entrance=(0, 0)):
         # 새 미로가 시작될 때 출구 제약과 블록 배치를 초기화한다.
