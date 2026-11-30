@@ -103,7 +103,9 @@ class GameFramework:
         self.visited.add(self.state)
 
     def _start_constraint_score(self):
-        active = self.state in self.TIMED_MODES and self.notice.active
+        timed = self.state in self.TIMED_MODES
+        self.damage_snapshot = (self._current_rules(), self._current_rules().damage_count) if timed else (None, 0)
+        active = timed and self.notice.active
         self.constraint_damage = self._current_rules().damage_count if active else None
 
     def award_constraint_score(self, mode):
