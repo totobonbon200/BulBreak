@@ -187,8 +187,11 @@ class GameFramework:
             if rules is previous and rules.damage_count > count:
                 self.damage_at = self.clock() if now is None else now
             self.damage_snapshot = rules, rules.damage_count
-        if self.running and self.game_over_since is None and self.game_over_active:
-            self.game_over_since = self.clock() if now is None else now
+        if self.running and self.game_over_scene is None and self.game_over_active:
+            now = self.clock() if now is None else now
+            self.game_over_since = now
+            mode = self.modes[self.state]
+            self.game_over_scene = GameOverScene(now, mode.game_over_pose(), mode.score)
 
     def handle_event(self, event):
         if self.notice.pending is not None:
