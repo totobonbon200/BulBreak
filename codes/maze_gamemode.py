@@ -126,7 +126,8 @@ class MazeMode:
             if self.bomber is not None and result == 'exit':
                 result = 'moved'  # 봄버맨의 출구 성공은 폭탄 판정으로만 결정한다.
             # 봄버맨은 방향 입력에도 별도 폭탄 타이머만 사용한다.
-            self.player.react(self.now, result, directions[event.key], use_idle_timer=self.bomber is None)
+            self.player.react(self.now, result, directions[event.key],
+                              use_idle_timer=self.bomber is None, recover=self.cross_enabled)
             self.message = {'hit': '벽: 한 번 더 공격',
                             'broken': '벽 파괴 완료! 다시 누르면 이동',
                             'blocked': '미로의 경계입니다',
