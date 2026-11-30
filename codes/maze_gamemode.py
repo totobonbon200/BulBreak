@@ -50,7 +50,12 @@ class MazeMode:
         active = getattr(getattr(getattr(self, 'framework', None), 'notice', None), 'active', None)
         active = active if isinstance(active, set) else set()
         self.shy_exit = ShyExit() if 'maze_shy_exit' in active else None
-        self.demanding_exit = DemandingExit() if 'maze_demanding_exit' in active else None
+        self.demanding_exit = None
+        if 'maze_demanding_exit' in active:
+            maze = CrossMaze()  # 중앙 출구와 같은 배치에서 첫 방향을 바로 고른다.
+            self.demanding_exit = DemandingExit()
+            self.demanding_exit.after_step('exit')
+            return maze
         if 'maze_tetris' in active:
             return TetrisMaze(now, GameOverRules.MAZE_LIMIT)
         return CrossMaze() if self.cross_enabled else Maze(self.size, entrance)
