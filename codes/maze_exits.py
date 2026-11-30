@@ -1,10 +1,11 @@
 # 작업 전 ppt/AI_Planner.md와 ppt/Code_Plans.md를 확인한다.
 """출구 이동, 방향 확인, 오입력 피격 연출을 처리한다."""
+from math import pi, sin
 from random import choice
 
 from codes.animation import Animation, draw_frame
 from codes.clap_sound import play_go_sound
-from codes.hud import info_text
+from codes.hud import info_text, panel
 
 
 class ShyExit:
@@ -34,11 +35,16 @@ class ShyExit:
 
 
 class DemandingExit:
+    # 방향으로 움직였다 돌아온 뒤 실패 시 구타를 재생한다.
+    NUDGE_SECONDS = .3
+    PUNCH_SECONDS = 1.5
     ARROWS = {(-1, 0): '↑', (1, 0): '↓', (0, -1): '←', (0, 1): '→'}
 
     def __init__(self):
         self.direction = None
         self.attack = None
+        self.pressed = None
+        self.started = 0.0
 
     def after_step(self, result):
         if result == 'exit':
