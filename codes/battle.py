@@ -321,12 +321,16 @@ class BattleMode:
         size = self.building.PLAYER_SIZE
         return self.building.CENTER_X, self.building.feet + size / 2, size
 
-    def draw_player(self, x, y, size):
+    def player_sprite(self, x, y, size):
         # 일반 전투와 건물부수기가 같은 주인공 애니메이션을 그린다.
         attacking = self.visual_state in ('attack', 'parry')
         sheet = self.assets.character_attack_sheet if attacking else self.assets.character_sheet
-        draw_frame(sheet, 2 if attacking else 4, 4, self.player_animation.frame(self.now),
-                   x, y, size, size, rotation=self.failure_rotation())
+        return (sheet, 2 if attacking else 4, 4, self.player_animation.frame(self.now),
+                x, y, size, self.failure_rotation(), '')
+
+    def draw_player(self, x, y, size):
+        sheet, rows, columns, frame, x, y, size, rotation, flip = self.player_sprite(x, y, size)
+        draw_frame(sheet, rows, columns, frame, x, y, size, size, rotation, flip)
 
     def draw(self):
         if self.explosion is not None:
