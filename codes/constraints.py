@@ -61,7 +61,7 @@ class ConstraintNotice:
 
     def description(self, mode):
         # 안내 시작 때 선택한 제약과 실제 적용 설명을 일치시킨다.
-        return {'maze_cross': '중앙 출구 6회',
+        return {'maze_cross': '중앙에서 열린 출구를 6회 선택',
                 'maze_placeholder': '추가 효과 없이 출구에 도착',
                 'maze_darkness': '주인공 주변만 보이는 미로',
                 'maze_bomber': f'{BomberRound.FUSE_SECONDS:g}초 뒤 십자 폭탄 {BomberRound.BOMB_COUNT}개의 범위를 피하세요',
@@ -113,7 +113,7 @@ class ConstraintNotice:
 
     def title(self):
         # 전환 안내와 디버그 메뉴가 같은 제약 이름을 표시한다.
-        return {'maze_cross': '[미로] 중앙 출구',
+        return {'maze_cross': '[미로] 출구가 코앞에!',
                 'maze_placeholder': '[미로] 기본',
                 'maze_darkness': '[미로] 어두ComCom',
                 'maze_bomber': '[미로] 봄버맨',
