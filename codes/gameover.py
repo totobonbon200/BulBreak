@@ -42,9 +42,6 @@ class GameOverRules:
     @property
     def animation_frame_seconds(self):
         """미로와 같은 기본 0.15초 간격을 최대 타이머에 비례 조정한다."""
-        if self.mode == 'maze':
-            # 최대 시간이 절반이면 미로 프레임 간격도 절반으로 줄인다.
-            return 0.15 * min(1.0, self.max_idle_time / self.MAZE_LIMIT)
         return min(0.15, max(0.075, 0.075 + (self.max_idle_time - 1.0) * 0.0375))
 
     def update(self, now):
