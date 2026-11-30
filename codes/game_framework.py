@@ -7,6 +7,7 @@
 from copy import copy
 from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
+from codes.clap_sound import play_effect
 from codes.hud import draw_hud, info_text
 from codes.gameover_scene import GameOverScene, draw_crack
 from codes.menu_modes import GameOverMenu
@@ -114,6 +115,7 @@ class GameFramework:
         # 기존 전환 결과의 무피해 기준을 사용하고 같은 제약은 한 번만 센다.
         if not self.game_over_active and self.constraint_damage == self._current_rules().damage_count:
             mode.score += 1
+            play_effect(mode.assets, 'ready')  # 돌파 점수가 실제로 오를 때 한 번 재생한다.
         self.constraint_damage = None
 
     def _constraint_health(self):
