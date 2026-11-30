@@ -6,6 +6,7 @@ from pathlib import Path
 from pico2d import * # pico2d는 이걸로 불러올 것
 from sdl2 import (SDL_SetHint, SDL_HINT_RENDER_SCALE_QUALITY,
                   SDL_SetRenderDrawBlendMode, SDL_BLENDMODE_BLEND)
+from sdl2.sdlmixer import Mix_HaltChannel
 
 from codes.maze_gamemode import MazeMode
 from codes.battle import BattleMode
@@ -101,6 +102,7 @@ def main():
         mode.framework = framework
     music = getattr(assets, 'play_music', None)
     music_playing = False
+    was_rest_silent = False
     while framework.running:
         framework.update(get_time())
         for event in get_events():
@@ -116,6 +118,9 @@ def main():
         # 휴식에 들어갈 때는 제약 안내가 뜨는 순간부터 무음으로 전환한다.
         rest_silent = (framework.rest_until is not None or
                        (framework.notice.pending is not None and framework.notice.selected == 'rest'))
+        if rest_silent and not was_rest_silent:
+            Mix_HaltChannel(-1)  # 이전 제약에서 시작한 효과음도 정지한다.
+        was_rest_silent = rest_silent
         play_music = (not rest_silent and framework.running and framework.current_mode in framework.TIMED_MODES
                       and not framework.game_over_active and getattr(mode, 'rhythm', None) is None)
         if music is not None and play_music != music_playing:
