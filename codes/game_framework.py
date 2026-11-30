@@ -106,6 +106,12 @@ class GameFramework:
         active = self.state in self.TIMED_MODES and self.notice.active
         self.constraint_damage = self._current_rules().damage_count if active else None
 
+    def award_constraint_score(self, mode):
+        # 기존 전환 결과의 무피해 기준을 사용하고 같은 제약은 한 번만 센다.
+        if not self.game_over_active and self.constraint_damage == self._current_rules().damage_count:
+            mode.score += 1
+        self.constraint_damage = None
+
     def _constraint_health(self):
         return self._current_rules().health
 
