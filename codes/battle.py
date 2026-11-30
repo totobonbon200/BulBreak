@@ -49,6 +49,7 @@ class BattleMode:
         self.rules.remaining = self.rules.max_idle_time
         # 무효과 제약은 유지하고 새 리듬 제약이 있을 때만 판정한다.
         active = getattr(getattr(self.framework, 'notice', None), 'active', set())
+        self.player_rotation = math.pi if isinstance(active, set) and 'reverse' in active else 0.0
         self.hidden_enemy = isinstance(active, set) and 'battle_hidden_enemy' in active
         self.countdown = RhythmCountdown(self.now) if isinstance(active, set) and 'battle_rhythm' in active else None
         self.rhythm = Rhythm(self.countdown.end) if self.countdown is not None else None
@@ -328,8 +329,10 @@ class BattleMode:
         # 일반 전투와 건물부수기가 같은 주인공 애니메이션을 그린다.
         attacking = self.visual_state in ('attack', 'parry')
         sheet = self.assets.character_attack_sheet if attacking else self.assets.character_sheet
+        # 리버스의 기본 각도 위에 기존 피격 기울기를 더한다.
+        rotation = self.player_rotation + self.failure_rotation()
         return (sheet, 2 if attacking else 4, 4, self.player_animation.frame(self.now),
-                x, y, size, self.failure_rotation(), '')
+                x, y, size, rotation, '')
 
     def draw_player(self, x, y, size):
         if self.is_game_over:
