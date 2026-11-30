@@ -7,7 +7,7 @@ from transitions import Machine
 
 from codes.animation import Animation, draw_frame
 from codes.building_battle import BuildingBattle
-from codes.clap_sound import play_go_sound
+from codes.clap_sound import play_effect, play_go_sound
 from codes.enemy import Enemy
 from codes.explosion_battle import ExplosionBattle
 from codes.rhythm import Rhythm
@@ -258,7 +258,10 @@ class BattleMode:
             if self.building.gap <= self.building.LAUNCH_GAP:
                 play_go_sound(self.assets)
             self.display_action('dodge_up', self.player_direction)
+        floors = self.building.floors
         if not self.is_game_over and key in (SDLK_LEFT, SDLK_RIGHT) and self.building.attack():
+            if self.building.floors < floors:
+                play_effect(self.assets, 'concrete')
             self.rules.record_action(self.now)
             self.successes += 1
             self.display_action('attack', self.DIRECTIONS[key])
@@ -299,6 +302,7 @@ class BattleMode:
                     play_go_sound(self.assets)
                 self.display_action('hit', self.player_direction)
             if crushed_hits:
+                play_effect(self.assets, 'concrete')
                 self.successes += crushed_hits
                 self.rules.health -= 1
                 self.finish_if_cleared()
