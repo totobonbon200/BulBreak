@@ -30,6 +30,7 @@ class MazeMode:
         self.cross_count = 0  # 한 미로에서 출구 방향 선택 여섯 번을 센다.
         notice = getattr(getattr(self, 'framework', None), 'notice', None)
         self.cross_enabled = notice is not None and isinstance(notice.active, set) and 'maze_cross' in notice.active
+        self.rest_enabled = isinstance(getattr(notice, 'active', None), set) and 'rest' in notice.active
         self.darkness = notice is not None and isinstance(notice.active, set) and 'maze_darkness' in notice.active
         self.maze = self.build_maze(now)
         self.player = Character(self.maze.entrance, now)
@@ -43,7 +44,13 @@ class MazeMode:
 
     @property
     def maze_idle_limit(self):
-        return 4.0 if self.darkness else None  # 기본값은 기존 미로 규칙을 사용한다.
+        if self.darkness:
+            return 4.0
+        base = GameOverRules.MAZE_LIMIT
+        if self.rest_enabled:
+            return base  # 휴식 제약은 기존의 고정 진행 시간을 사용한다.
+        # 10점에서 최대 시간이 기본값의 3분의 2에 도달한다.
+        return base - (base / 3) * min(self.score, 10) / 10
 
     def build_maze(self, now, entrance=(0, 0)):
         # 새 미로가 시작될 때 출구 제약과 블록 배치를 초기화한다.
