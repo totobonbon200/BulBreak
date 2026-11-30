@@ -113,7 +113,10 @@ def main():
                 break
         # 리듬 전투와 OSM에는 각자의 박자 소리만 들리게 한다.
         mode = modes.get(framework.current_mode)
-        play_music = (framework.running and framework.current_mode in framework.TIMED_MODES
+        # 휴식에 들어갈 때는 제약 안내가 뜨는 순간부터 무음으로 전환한다.
+        rest_silent = (framework.rest_until is not None or
+                       (framework.notice.pending is not None and framework.notice.selected == 'rest'))
+        play_music = (not rest_silent and framework.running and framework.current_mode in framework.TIMED_MODES
                       and not framework.game_over_active and getattr(mode, 'rhythm', None) is None)
         if music is not None and play_music != music_playing:
             (music.repeat_play if play_music else music.stop)()
