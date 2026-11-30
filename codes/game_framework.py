@@ -8,7 +8,7 @@ from copy import copy
 from transitions import Machine
 from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.hud import draw_hud, info_text
-from codes.gameover_scene import draw_crack
+from codes.gameover_scene import GameOverScene, draw_crack
 from codes.menu_modes import GameOverMenu
 from codes.rest_animation import RestAnimation
 from codes.scene_rotation import SceneRotation
@@ -89,6 +89,7 @@ class GameFramework:
     def _enter(self):
         self.game_over_menu.enter(False)
         self.game_over_since = None
+        self.game_over_scene = None
         self.damage_at = None
         self.rest_until = None
         self._start_rotation()
@@ -175,6 +176,7 @@ class GameFramework:
         self._start_constraint_score()
         self.game_over_menu.enter(False)
         self.game_over_since = None
+        self.game_over_scene = None
         self.damage_at = None
 
     def note_game_over(self, now=None):
