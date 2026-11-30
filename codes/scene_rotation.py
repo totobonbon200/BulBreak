@@ -17,6 +17,15 @@ class SceneRotation:
         self.started = now
         self.around_canvas = choice((True, False))
 
+    def game_over_pose(self, now, pose):
+        # SDL의 아래 방향 y축과 게임 캔버스의 위 방향 y축을 변환한다.
+        sheet, rows, columns, frame, x, y, size, angle, flip = pose
+        height = pico.get_canvas_height()
+        center = (pico.get_canvas_width() / 2, height / 2) if self.around_canvas else None
+        rotation = RotatedDraw((now - self.started) * self.SPEED, center)
+        x, y = rotation.point(x, height - y, (x, height - y))
+        return sheet, rows, columns, frame, x, height - y, size, angle - radians(rotation.angle), flip
+
     def draw(self, now, draw_mode):
         # 배경과 메뉴는 이 호출 바깥에서 원래 좌표로 그린다.
         center = (pico.get_canvas_width() / 2, pico.get_canvas_height() / 2) if self.around_canvas else None
