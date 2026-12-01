@@ -1,0 +1,6 @@
+﻿BulBreak Windows x64
+
+ZIP 전체를 압축 해제한 뒤 BulBreak.exe를 실행하세요.
+실행 파일과 _internal 폴더는 같은 위치에 두세요.
+
+글꼴: 이사만루체 (공게임즈) https://www.gonggames.com/
