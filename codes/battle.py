@@ -392,6 +392,14 @@ class BattleMode:
     def draw_status(self):
         paused = self.rhythm is not None or self.cleared or self.framework.timer_paused is True
         draw_hud(self.assets, self.rules, self.now, 2, timer_paused=paused)
+        if self.rhythm is not None:
+            # 패턴 시작 시각을 기준으로 차오르며 시범에서 입력으로 넘어갈 때 색을 바꾼다.
+            elapsed = self.now - self.rhythm.started
+            draw_rectangle(32, 494, 256, 508, 55, 55, 55, filled=True)
+            end = 32 + int(224 * min(1.0, elapsed / 4))
+            if end > 32:
+                color = (245, 65, 65) if elapsed < 2 else (65, 220, 95)
+                draw_rectangle(32, 494, end, 508, *color, filled=True)
         if not self.hidden_enemy:  # 눈치백단은 적의 남은 체력을 가린다.
             draw_enemy_health(self.CLEAR_ATTACKS - self.successes, self.CLEAR_ATTACKS)
         if self.countdown is not None:
