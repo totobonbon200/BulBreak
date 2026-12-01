@@ -140,6 +140,11 @@ class GameFramework:
         mode.now = now
         if now < self.rest_until or self.rest_animation.busy(now):
             return
+        # 미로 두 판을 묶어서 마지막 휴식이 끝날 때만 무입력 회복을 적용한다.
+        last_rest = self.state != 'maze_mode' or self.practicing_constraint or mode.completed == 1
+        if last_rest and self.rest_animation.broken_at is None:
+            rules = self._current_rules()
+            rules.health = min(3, rules.health + 1)
         if self.state == 'maze_mode':
             mode.complete_maze()
             if self.modes[self.state] is mode and self.notice.pending is None:
@@ -223,7 +228,8 @@ class GameFramework:
             if now >= self.rest_until:
                 self.update(now)
             elif event.type == SDL_KEYDOWN and not getattr(event, 'repeat', False):
-                if self.rest_animation.broken_at is None or event.key in self.REVERSED_KEYS:
+                # 방향키의 첫 입력만 피해를 주고 이후 입력은 펀치만 그린다.
+                if event.key in self.REVERSED_KEYS:
                     if self.rest_animation.hit(now):
                         self._damage_rest(now)
             return
