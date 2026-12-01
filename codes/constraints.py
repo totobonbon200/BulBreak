@@ -69,7 +69,7 @@ class ConstraintNotice:
                 'maze_shy_exit': '가까이 가면 출구가 다른 통로로 한 번 이동',
                 'maze_demanding_exit': '중앙에서 방향키 판정 6회',
                 'maze_tetris': '제한시간의 절반 동안 블록 네 개 배치',
-                'rest': '키를 누르지 마세요 · 첫 입력에만 체력 1 감소',
+                'rest': '방향키 없이 휴식 완료 시 체력 1 회복 · 첫 방향키 입력 시 1 감소',
                 'battle_placeholder': '추가 효과 없음',
                 'battle_building': '접촉 중 좌우 타격 · 위로 점프 또는 띄우기',
                 'battle_explosion': '3초 안에 오른쪽 15회 · 실패 시 체력 1 감소',
