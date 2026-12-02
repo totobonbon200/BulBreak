@@ -17,6 +17,9 @@ from codes.character import Character
 
 
 class MazeMode:
+    # 실행 시에는 일시정지 시간을 제외한 공용 시각을 사용한다.
+    clock = None
+
     def __init__(self, assets):
         self.assets = assets
         self.pending_session = None
@@ -82,7 +85,7 @@ class MazeMode:
 
     def enter(self, first_visit):
         self.held.clear()
-        self.reset(get_time())
+        self.reset((self.clock or get_time)())
         if self.pending_session is not None:
             self.player.rules, self.score = self.pending_session
             self.pending_session = None
@@ -113,7 +116,7 @@ class MazeMode:
             self.held.add(event.key)
             if not self.player.is_playing:
                 if event.key == SDLK_DOWN:
-                    self.reset(get_time())
+                    self.reset((self.clock or get_time)())
                     self.transitioned = True
                 elif event.key == SDLK_UP:
                     self.framework.change_mode('start_mode')
@@ -170,7 +173,7 @@ class MazeMode:
             self.framework.change_mode('instrument_mode')
             return
         # 일반 진행에서는 직전 출구에서 다음 미로를 시작한다.
-        self.now = get_time()
+        self.now = (self.clock or get_time)()
         self.cross_count = 0
         self.maze = self.build_maze(self.now, self.maze.exit)
         self.player.enter_maze(self.maze.entrance, self.now, idle_limit=self.maze_idle_limit)
