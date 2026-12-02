@@ -7,12 +7,15 @@ from codes.main import main
 import sys
 from pico2d import pico2d
 from sdl2 import SDL_AudioInit, SDL_AudioQuit
+from sdl2 import SDL_RenderSetLogicalSize
 from sdl2.sdlmixer import Mix_OpenAudio, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS
 
 
 if __name__ == '__main__':
     open_canvas(800, 600)
     try:
+        # 전체화면에서도 캔버스 좌표와 화면 비율을 유지한다.
+        SDL_RenderSetLogicalSize(pico2d.renderer, get_canvas_width(), get_canvas_height())
         if sys.platform == 'win32' and not pico2d.audio_on:
             # Windows 기본 장치를 열지 못하면 DirectSound로 음원 로드를 복구한다.
             SDL_AudioQuit()
