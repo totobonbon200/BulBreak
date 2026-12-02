@@ -147,6 +147,14 @@ class GameOverMenu(AnimatedSelectionMenu):
             draw_panel_choice(self.font, self.menu_image, 130 - index * 63, label, self.progress[index], 1 - index)
 
 
+class PauseMenu(GameOverMenu):
+    # 게임오버 메뉴의 패널 배치와 방향키 조작을 재사용한다.
+    OPTIONS = ('계속하기', '돌아가기')
+
+    def confirm_selection(self):
+        self.framework.resume_play(return_to_start=self.index == 1)
+
+
 class ConstraintMenu(AnimatedSelectionMenu):
     # 제약 선택 순서와 각 제약이 실행될 플레이 모드를 정의한다.
     OPTIONS = (('maze_mode', 'maze_cross'),
