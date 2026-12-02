@@ -349,7 +349,7 @@ class GameFramework:
             # 왼쪽 체력 표시와 오른쪽 패널 사이에 누적 돌파 수를 표시한다.
             mode = self.modes[self.state]
             info_text(mode.assets.notice_font, 326, 550, f'돌파 {mode.score}')
-            if self.damage_at is not None:
+            if self.damage_at is not None and self.paused_at is None:
                 elapsed = now - self.damage_at
                 if 0 <= elapsed < .2:
                     draw_crack(mode.assets.maze_sheet, .2 - elapsed)

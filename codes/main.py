@@ -148,5 +148,9 @@ def main():
         clear_canvas()
         draw_rectangle(0, 0, 799, 599, 0, 0, 0, 255, filled=True)
         framework.draw()
+        # 플레이 프레임 위에 살짝 어두운 배경과 선택지를 올린다.
+        if framework.paused_at is not None:
+            draw_rectangle(0, 0, 799, 599, 0, 0, 0, 105, filled=True)
+            framework.pause_menu.draw()
         update_canvas()
         delay(0.01)
