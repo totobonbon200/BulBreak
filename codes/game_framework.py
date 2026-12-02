@@ -29,7 +29,9 @@ class GameFramework:
         self.cat_effect = cat_effect
         self.modes = modes
         self.game_over_menu = GameOverMenu(modes['start_mode'], self)
-        self.clock = clock or get_time
+        self.real_clock = clock or get_time
+        self.paused_at = None
+        self.paused_duration = 0
         self.previous_mode = None
         self.visited = set()
         self.running = True
@@ -43,6 +45,11 @@ class GameFramework:
     @property
     def current_mode(self):
         return self.state
+
+    def clock(self):
+        # 일시정지 중에는 게임 시각을 고정하고 재개 후에는 멈춰 있던 시간을 뺀다.
+        now = self.real_clock() if self.paused_at is None else self.paused_at
+        return now - self.paused_duration
 
     @property
     def timer_paused(self):
