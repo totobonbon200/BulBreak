@@ -4,6 +4,8 @@
 from pathlib import Path
 # 이걸로 상태머신 표현할 것: from transitions import *
 from pico2d import * # pico2d는 이걸로 불러올 것
+from pico2d import pico2d
+from sdl2 import SDL_GetWindowFlags, SDL_SetWindowFullscreen, SDL_WINDOW_FULLSCREEN, SDL_WINDOW_FULLSCREEN_DESKTOP
 from sdl2 import (SDL_SetHint, SDL_HINT_RENDER_SCALE_QUALITY,
                   SDL_SetRenderDrawBlendMode, SDL_BLENDMODE_BLEND)
 from sdl2.sdlmixer import Mix_HaltChannel
@@ -106,7 +108,13 @@ def main():
     was_rest_silent = False
     while framework.running:
         framework.update(get_time())
-        for event in get_events():
+        events = get_events()
+        # 메뉴 이동으로 모드 입력이 중단되기 전에 Enter를 공통 처리한다.
+        for event in events:
+            if event.type == SDL_KEYDOWN and event.key in (SDLK_RETURN, SDLK_KP_ENTER):
+                fullscreen = SDL_GetWindowFlags(pico2d.window) & SDL_WINDOW_FULLSCREEN
+                SDL_SetWindowFullscreen(pico2d.window, 0 if fullscreen else SDL_WINDOW_FULLSCREEN_DESKTOP)
+        for event in events:
             if event.type == SDL_QUIT:
                 framework.change_mode('quit_mode')
                 break
