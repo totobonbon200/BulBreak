@@ -61,6 +61,16 @@ class GameFramework:
         if getattr(mode, 'osm', None) is not None:
             mode.osm.held.clear()
 
+    def resume_play(self, return_to_start=False):
+        self.paused_duration += self.real_clock() - self.paused_at
+        self.paused_at = None
+        if return_to_start:
+            # 안내 도중 돌아가도 다음 새 게임에 체력과 점수가 넘어가지 않게 한다.
+            if self.notice.pending is not None:
+                self.modes[self.notice.pending[0]].pending_session = None
+            self.notice.reset()
+            self.change_mode('start_mode')
+
     @property
     def timer_paused(self):
         return self.state == 'tutorial_mode' or self.notice.pending is not None
