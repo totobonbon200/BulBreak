@@ -9,6 +9,7 @@ from sdl2 import SDL_GetWindowFlags, SDL_SetWindowFullscreen, SDL_WINDOW_FULLSCR
 from sdl2 import (SDL_SetHint, SDL_HINT_RENDER_SCALE_QUALITY,
                   SDL_SetRenderDrawBlendMode, SDL_BLENDMODE_BLEND)
 from sdl2.sdlmixer import Mix_HaltChannel
+from sdl2.sdlmixer import Mix_Pause, Mix_PauseMusic, Mix_Resume, Mix_ResumeMusic
 
 from codes.maze_gamemode import MazeMode
 from codes.battle import BattleMode
@@ -121,7 +122,14 @@ def main():
                 framework.change_mode('quit_mode')
                 break
             previous = framework.current_mode
+            was_paused = framework.paused_at is not None
             framework.handle_event(event)
+            # 일시정지 메뉴를 열거나 닫은 입력 묶음은 플레이에 넘기지 않는다.
+            if (framework.paused_at is not None) != was_paused:
+                (Mix_ResumeMusic if was_paused else Mix_PauseMusic)()
+                channel_action = Mix_Resume if framework.current_mode == previous else Mix_HaltChannel
+                (channel_action if was_paused else Mix_Pause)(-1)
+                break
             if framework.current_mode != previous:
                 break
         # 리듬 전투와 OSM에는 각자의 박자 소리만 들리게 한다.
