@@ -17,6 +17,8 @@ from codes.hud import draw_enemy_health, draw_hud
 
 
 class BattleMode:
+    # 실행 시에는 일시정지 시간을 제외한 공용 시각을 사용한다.
+    clock = None
     DIRECTIONS = {SDLK_LEFT: 'left', SDLK_RIGHT: 'right',
                   SDLK_UP: 'up', SDLK_DOWN: 'down'}
     CLEAR_ATTACKS = 10
@@ -38,7 +40,7 @@ class BattleMode:
             self.machine.add_transition('show_' + state, '*', state)
 
     def enter(self, first_visit):
-        self.now = get_time()
+        self.now = (self.clock or get_time)()
         self.held.clear()
         if self.pending_session is None:
             self.rules, self.score = GameOverRules(self.now), 0
@@ -151,7 +153,7 @@ class BattleMode:
         self.first_direction_pending = False
         if self.explosion is not None:
             # 공통 키 반복 필터를 통과한 오른쪽 입력만 타격으로 센다.
-            self.now = get_time()
+            self.now = (self.clock or get_time)()
             if event.key == SDLK_RIGHT and self.explosion.press(self.now):
                 if self.assets.page_turn_sound is not None:
                     self.assets.page_turn_sound.play()
@@ -163,7 +165,7 @@ class BattleMode:
             self.handle_building(event.key)
             return
         if self.rhythm is not None:
-            self.now = get_time()  # 프레임 시각 대신 실제 입력 시각을 사용한다.
+            self.now = (self.clock or get_time)()  # 프레임 시각 대신 입력 시각을 사용한다.
             self.update_rhythm(self.now)
             if self.countdown is not None and self.now < self.countdown.end:
                 return
