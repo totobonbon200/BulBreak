@@ -14,6 +14,7 @@ from codes.menu_modes import GameOverMenu, PauseMenu
 from codes.rest_animation import RestAnimation
 from codes.scene_rotation import SceneRotation
 from pico2d import SDLK_SPACE
+from pico2d import SDLK_ESCAPE
 from pico2d import SDL_KEYDOWN, SDL_KEYUP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_UP, get_time
 
 
@@ -242,6 +243,15 @@ class GameFramework:
         return self.rotation.game_over_pose(now, pose) if self.rotation is not None else pose
 
     def handle_event(self, event):
+        # 일시정지 메뉴는 제약과 플레이 방향키 처리보다 먼저 입력을 받는다.
+        if event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE and not getattr(event, 'repeat', False):
+            if self.paused_at is not None:
+                self.resume_play()
+            elif self.state in (*self.TIMED_MODES, 'osm_mode', 'tutorial_mode') and not self.game_over_active:
+                self.pause_play()
+            return
+        if self.paused_at is not None:
+            return self.pause_menu.handle_event(event)
         if self.notice.pending is not None:
             return  # 안내 중 방향키는 다음 플레이에 전달하지 않는다.
         if self.game_over_active:
