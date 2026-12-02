@@ -10,7 +10,7 @@ from codes.constraints import CAT_CONSTRAINT, ConstraintNotice
 from codes.clap_sound import play_effect
 from codes.hud import draw_hud, info_text
 from codes.gameover_scene import GameOverScene, draw_crack
-from codes.menu_modes import GameOverMenu
+from codes.menu_modes import GameOverMenu, PauseMenu
 from codes.rest_animation import RestAnimation
 from codes.scene_rotation import SceneRotation
 from pico2d import SDLK_SPACE
@@ -29,6 +29,7 @@ class GameFramework:
         self.cat_effect = cat_effect
         self.modes = modes
         self.game_over_menu = GameOverMenu(modes['start_mode'], self)
+        self.pause_menu = PauseMenu(modes['start_mode'], self)
         self.real_clock = clock or get_time
         self.paused_at = None
         self.paused_duration = 0
@@ -257,6 +258,11 @@ class GameFramework:
         self.note_game_over()
 
     def update(self, now):
+        # 메뉴 이동 연출만 실제 시각으로 진행하고 플레이 갱신은 멈춘다.
+        if self.paused_at is not None:
+            self.pause_menu.update(now)
+            return
+        now -= self.paused_duration
         if self.notice.pending is not None:
             target = self.notice.finish(now)
             if target is not None:

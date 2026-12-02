@@ -101,6 +101,8 @@ def main():
     modes['battle_mode'] = BattleMode(assets)
     modes['tutorial_mode'] = TutorialMode(assets, Path(__file__).resolve().parents[1] / '.tutorial-complete')
     framework = GameFramework(modes, cat_effect=assets.cat_effect)
+    # 입력 시각과 프레임 갱신 시각에서 같은 일시정지 시간을 제외한다.
+    modes['maze_mode'].clock = modes['battle_mode'].clock = framework.clock
     for mode in modes.values():
         mode.framework = framework
     music = getattr(assets, 'play_music', None)
