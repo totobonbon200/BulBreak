@@ -58,9 +58,10 @@ class GameFramework:
         self.paused_at = self.real_clock()
         self.pause_menu.enter(False)
         mode = self.modes[self.state]
-        mode.held.clear()
-        if getattr(mode, 'osm', None) is not None:
-            mode.osm.held.clear()
+        # 튜토리얼과 미로 OSM에 중첩된 플레이 입력도 함께 초기화한다.
+        for active in (mode, getattr(mode, 'osm', None), getattr(mode, 'mode', None)):
+            if active is not None:
+                active.held.clear()
 
     def resume_play(self, return_to_start=False):
         self.paused_duration += self.real_clock() - self.paused_at
