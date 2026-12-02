@@ -52,6 +52,15 @@ class GameFramework:
         now = self.real_clock() if self.paused_at is None else self.paused_at
         return now - self.paused_duration
 
+    def pause_play(self):
+        # 메뉴를 열기 전에 누르고 있던 방향키는 재개 시 다시 입력할 수 있게 한다.
+        self.paused_at = self.real_clock()
+        self.pause_menu.enter(False)
+        mode = self.modes[self.state]
+        mode.held.clear()
+        if getattr(mode, 'osm', None) is not None:
+            mode.osm.held.clear()
+
     @property
     def timer_paused(self):
         return self.state == 'tutorial_mode' or self.notice.pending is not None
