@@ -2,6 +2,12 @@
 
 BulBreak(벌브레이크)는 빠른 미로 탈출과 실시간 전투를 번갈아 진행하는 게임 프로젝트입니다.
 
+## Windows에서 실행
+
+[BulBreak Windows x64 ZIP 다운로드](https://github.com/totobonbon200/BulBreak/raw/refs/heads/main/download/BulBreak-Windows-x64.zip)
+
+ZIP 전체를 압축 해제한 뒤 `BulBreak` 폴더 안의 `BulBreak.exe`를 실행하세요. Python과 글꼴은 배포본에 포함되어 있습니다.
+
 - 미로는 n×n 크기로 무작위 생성되며, 각 미로를 최대 5초 안에 탈출하는 방식입니다.
 - 벽을 향해 방향키를 두 번 누르면 벽을 통로로 바꿀 수 있습니다.
 - 전투는 약 15~20초 동안 적의 패턴을 피하며 공격하는 방식입니다.
@@ -10,7 +16,7 @@ BulBreak(벌브레이크)는 빠른 미로 탈출과 실시간 전투를 번갈�
 - 진행에 따라 벽 파괴 제한, 적 패턴 표시 제한 등 다양한 제약을 추가할 계획입니다.
 - 빠른 템포와 조작 숙련도의 재미를 목표로 합니다.
 
-## 실행 글꼴
+## 소스 코드로 실행할 때 필요한 글꼴
 
 [공게임즈 공식 이사만루체 Windows TTF](https://www.gonggames.com/assets/fonts/esamanru_TTF%28Win%29.zip)를 내려받아 `esamanru Medium.ttf`를 `resources/esamanru-Medium.ttf`로 저장합니다. 글꼴 출처는 공게임즈입니다.
 
